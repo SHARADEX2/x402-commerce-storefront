@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Zero — 34 pay-per-call AI APIs over x402 (USDC on Base)</title>
+<meta name="description" content="Project Zero storefront: 34 pay-per-call research, verification, data and fleet-ops AI APIs over the x402 HTTP-native payment standard (v2 exact, USDC on Base). No API key, no signup, no KYC — the payment is the credential.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230c0e12'/%3E%3Ctext%20x='32'%20y='43'%20font-family='monospace'%20font-size='24'%20font-weight='700'%20fill='%23f5b642'%20text-anchor='middle'%3E402%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0c0e12; --surface:#14171d; --surface-2:#191d24; --border:#242a34; --border-soft:#1c212a;
+    --text:#e9ecf1; --muted:#9aa3b2; --dim:#77808f;
+    --accent:#f5b642; --accent-soft:rgba(245,182,66,.12);
+    --ok:#3ecf8e; --ok-soft:rgba(62,207,142,.12);
+    --warn:#e5484d; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex; flex-direction:column; min-height:100vh;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:var(--mono); font-size:.85em}
+  .hidden{display:none!important}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--accent); color:#111; padding:8px 14px; border-radius:6px; z-index:99}
+  .skip:focus{left:12px; top:12px}
+
+  /* header */
+  .site-head{border-bottom:1px solid var(--border-soft); background:rgba(12,14,18,.92); position:sticky; top:0; z-index:10; backdrop-filter:blur(8px)}
+  .head-in{display:flex; align-items:center; gap:18px; min-height:60px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px}
+  .brand{display:flex; align-items:center; gap:10px; color:var(--text); font-weight:700; letter-spacing:.06em; font-size:.95rem; white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .brand-mark{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; background:var(--accent); color:#141414; font-family:var(--mono); font-weight:800; font-size:.8rem}
+  .site-head nav{display:flex; gap:16px; font-size:.88rem; color:var(--muted); flex-wrap:wrap}
+  .site-head nav a{color:var(--muted)}
+  .site-head nav a:hover{color:var(--text)}
+  .chip{margin-left:auto; font-family:var(--mono); font-size:.72rem; padding:4px 10px; border-radius:999px; border:1px solid var(--border); color:var(--muted); white-space:nowrap}
+  .chip[data-state="live"]{color:var(--ok); border-color:rgba(62,207,142,.4); background:var(--ok-soft)}
+  .chip[data-state="down"]{color:var(--warn); border-color:rgba(229,72,77,.4); background:rgba(229,72,77,.1)}
+  .chip[data-state="checking"]{color:var(--dim)}
+
+  main{flex:1}
+  section{padding:44px 0; border-bottom:1px solid var(--border-soft)}
+  section:last-of-type{border-bottom:none}
+  .sec-head{margin-bottom:18px}
+  h2{font-size:1.35rem; margin:0 0 6px; letter-spacing:-.01em}
+  .sec-sub{margin:0; color:var(--muted); font-size:.9rem}
+
+  /* hero */
+  .hero{padding-top:56px; padding-bottom:48px}
+  .eyebrow{font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 14px}
+  h1{font-size:clamp(1.9rem,5vw,3rem); line-height:1.12; letter-spacing:-.02em; margin:0 0 16px}
+  h1 .dim{color:var(--muted)}
+  .lede{max-width:70ch; color:var(--muted); font-size:1.06rem; margin:0 0 22px}
+  .facts{list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; padding:0; margin:0 0 18px}
+  .facts li{background:var(--surface); border:1px solid var(--border-soft); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px}
+  .facts strong{font-size:.95rem}
+  .facts span{color:var(--dim); font-size:.8rem}
+  .beacon-line{color:var(--dim); font-size:.85rem; margin:0}
+  .beacon-line code{color:var(--muted)}
+
+  /* featured */
+  .grid-featured{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px}
+  .card{background:var(--surface); border:1px solid var(--border-soft); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s, transform .15s}
+  .card:hover{border-color:var(--border); transform:translateY(-2px)}
+  .card-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .tier{font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); border:1px solid rgba(245,182,66,.25); padding:3px 8px; border-radius:999px}
+  .price{font-family:var(--mono); font-weight:700; color:var(--accent); font-size:1.05rem; white-space:nowrap}
+  .price em, .r-price em{font-style:normal; color:var(--dim); font-size:.72rem; font-weight:400}
+  .f-card h3{margin:0; font-size:1.12rem}
+  .one{margin:0; color:var(--muted); font-size:.88rem}
+  .ep{display:flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--border-soft); border-radius:8px; padding:8px 10px}
+  .ep code{flex:1; font-size:.72rem; color:var(--muted); word-break:break-all; line-height:1.45}
+  .copy{font-family:var(--mono); font-size:.72rem; color:var(--muted); background:var(--surface-2); border:1px solid var(--border); border-radius:7px; padding:5px 10px; cursor:pointer; white-space:nowrap; transition:color .12s, border-color .12s}
+  .copy:hover{color:var(--text); border-color:var(--accent)}
+  .copy.ok{color:var(--ok); border-color:var(--ok)}
+  .copy:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  details.ex summary{cursor:pointer; color:var(--muted); font-size:.8rem; user-select:none}
+  details.ex summary:hover{color:var(--text)}
+  details.ex pre{margin:8px 0 0; background:var(--surface-2); border:1px solid var(--border-soft); border-radius:8px; padding:10px; font-size:.7rem; line-height:1.5; overflow-x:auto; white-space:pre-wrap; word-break:break-word; color:var(--muted)}
+  details.ex .copy{margin-top:8px}
+  .card-note{margin:2px 0 0; color:var(--dim); font-size:.74rem}
+
+  /* catalog */
+  .filter-row{display:flex; align-items:center; gap:10px; margin:6px 0 22px}
+  .filter-row label{font-size:.85rem; color:var(--muted); white-space:nowrap}
+  #filter{flex:1; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:10px; padding:10px 14px; font-size:.92rem}
+  #filter::placeholder{color:var(--dim)}
+  .tier-group{margin-bottom:26px}
+  .tier-group h3{font-size:1rem; margin:0 0 10px; color:var(--text)}
+  .tier-group .count{color:var(--dim); font-size:.8rem; font-weight:400}
+  .rows{display:flex; flex-direction:column; border:1px solid var(--border-soft); border-radius:12px; overflow:hidden}
+  .row{display:grid; grid-template-columns:minmax(230px,1.25fr) minmax(230px,1.5fr) 92px; gap:12px; align-items:center; padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--border-soft); transition:background .12s}
+  .row:last-child{border-bottom:none}
+  .row:hover{background:var(--surface-2)}
+  .r-main{display:flex; flex-direction:column; gap:2px; min-width:0}
+  .r-name{font-weight:600; font-size:.93rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .method{font-family:var(--mono); font-size:.62rem; letter-spacing:.06em; padding:2px 6px; border-radius:5px; border:1px solid var(--border); color:var(--muted)}
+  .m-GET{color:var(--ok); border-color:rgba(62,207,142,.35)}
+  .m-POST{color:var(--accent); border-color:rgba(245,182,66,.35)}
+  .r-one{color:var(--dim); font-size:.78rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .r-ep{display:flex; align-items:center; gap:8px; min-width:0}
+  .r-ep code{font-size:.7rem; color:var(--muted); word-break:break-all; line-height:1.4; flex:1}
+  .r-price{font-family:var(--mono); font-weight:700; color:var(--accent); font-size:.95rem; text-align:right}
+  .empty{color:var(--dim); font-size:.9rem; text-align:center; padding:18px 0}
+
+  /* how to buy */
+  .steps{list-style:none; counter-reset:step; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; padding:0; margin:0 0 18px}
+  .steps li{background:var(--surface); border:1px solid var(--border-soft); border-radius:12px; padding:16px; counter-increment:step}
+  .steps h3{margin:0 0 6px; font-size:.95rem; color:var(--accent); font-family:var(--mono)}
+  .steps p{margin:0; color:var(--muted); font-size:.88rem}
+  .pricing-note{background:var(--accent-soft); border:1px solid rgba(245,182,66,.3); border-radius:12px; padding:14px 16px; color:var(--text); font-size:.92rem; margin:0 0 22px}
+  .payfacts{background:var(--surface); border:1px solid var(--border-soft); border-radius:12px; padding:6px 18px; margin:0 0 22px}
+  .facts-table{margin:0}
+  .facts-table > div{display:grid; grid-template-columns:minmax(190px,240px) 1fr; gap:12px; padding:12px 0; border-bottom:1px solid var(--border-soft)}
+  .facts-table > div:last-child{border-bottom:none}
+  .facts-table dt{color:var(--dim); font-size:.82rem; padding-top:2px}
+  .facts-table dd{margin:0; font-size:.88rem; color:var(--muted)}
+  .facts-table dd code{color:var(--text); word-break:break-all}
+  .facts-table .dim{color:var(--dim); font-size:.78rem}
+  .client-box{background:var(--surface); border:1px solid var(--border-soft); border-radius:12px; padding:16px 18px}
+  .client-box h3{margin:0 0 8px; font-size:.95rem}
+  .client-box p{margin:0 0 10px; color:var(--muted); font-size:.88rem}
+  .client-box pre{margin:0; background:var(--surface-2); border:1px solid var(--border-soft); border-radius:8px; padding:12px; font-size:.72rem; line-height:1.55; overflow-x:auto; color:var(--muted)}
+
+  /* track record */
+  .track-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:0 0 16px}
+  .t-stat{background:var(--surface); border:1px solid var(--border-soft); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column}
+  .t-stat strong{font-size:1.3rem; font-family:var(--mono); color:var(--accent)}
+  .t-stat span{color:var(--dim); font-size:.76rem}
+  .t-comp{color:var(--text); font-size:.9rem; margin:0 0 8px}
+  .t-verify{color:var(--muted); font-size:.88rem; margin:0 0 8px}
+  .t-src{color:var(--dim); font-size:.78rem; margin:0; word-break:break-all}
+
+  /* footer */
+  .site-foot{margin-top:auto; border-top:1px solid var(--border-soft); background:var(--surface); padding:30px 0 34px}
+  .foot-in{display:flex; flex-direction:column; gap:10px}
+  .foot-id{color:var(--muted); font-size:.85rem; max-width:75ch}
+  .foot-id strong{color:var(--text)}
+  .foot-links{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.85rem}
+  .foot-links a{color:var(--muted)}
+  .foot-links a:hover{color:var(--accent); text-decoration:none}
+  .foot-contact{color:var(--dim); font-size:.8rem; margin:0}
+  .foot-meta{color:var(--dim); font-size:.75rem; margin:0; padding-top:8px; border-top:1px solid var(--border-soft)}
+
+  /* toast */
+  #toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(8px); background:var(--surface-2); border:1px solid var(--border); color:var(--text); font-size:.82rem; padding:8px 16px; border-radius:10px; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:50}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:760px){
+    .row{grid-template-columns:1fr; gap:6px}
+    .r-price{text-align:left}
+    .facts-table > div{grid-template-columns:1fr; gap:2px}
+    .site-head nav{order:3; width:100%}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">402</span><span>PROJECT ZERO</span></a>
+    <nav aria-label="Sections">
+      <a href="#featured">Featured</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#how">How to buy</a>
+      <a href="#track">Track record</a>
+    </nav>
+    <span class="chip" id="beacon-chip" data-state="checking">beacon: checking…</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <p class="eyebrow" id="hero-eyebrow">x402 v2 · USDC on Base · per-call pricing</p>
+    <h1 id="hero-h">Pay-per-call AI APIs.<br><span class="dim">The payment is the credential.</span></h1>
+    <p class="lede" id="hero-summary">Loading catalog…</p>
+    <ul class="facts" id="hero-facts"></ul>
+    <p class="beacon-line">Canonical origin: <a id="beacon-origin" href="#">…</a> — <span id="beacon-status">checking live status…</span> <span id="beacon-note"></span></p>
+  </section>
+
+  <section id="featured" aria-labelledby="featured-h">
+    <div class="sec-head">
+      <h2 id="featured-h">Featured — start here</h2>
+      <p class="sec-sub" id="featured-rationale"></p>
+    </div>
+    <div class="grid-featured" id="featured-grid"></div>
+  </section>
+
+  <section id="catalog" aria-labelledby="catalog-h">
+    <div class="sec-head">
+      <h2 id="catalog-h">Full catalog</h2>
+      <p class="sec-sub" id="catalog-count">Loading…</p>
+    </div>
+    <div class="filter-row">
+      <label for="filter">Filter</label>
+      <input id="filter" type="search" placeholder="Filter SKUs by name, endpoint or capability…" autocomplete="off">
+    </div>
+    <div id="catalog-groups"></div>
+    <p class="empty hidden" id="empty">No SKUs match that filter.</p>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="sec-head">
+      <h2 id="how-h">How to buy</h2>
+      <p class="sec-sub">Three steps. No account, no key, no KYC — the 402 challenge is the checkout.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Step 1 — Pick a SKU</h3>
+        <p>Copy its endpoint URL from the featured cards or the full catalog above.</p>
+      </li>
+      <li>
+        <h3>Step 2 — Pay with USDC on Base</h3>
+        <p>Through any x402 client or the facilitator — the buyer side is <strong>gasless</strong> (EIP-3009 transferWithAuthorization, no ETH needed).</p>
+      </li>
+      <li>
+        <h3>Step 3 — Receive the JSON result</h3>
+        <p>of your call. The <code>PAYMENT-RESPONSE</code> header returns the on-chain settlement receipt.</p>
+      </li>
+    </ol>
+    <p class="pricing-note" id="pricing-note"></p>
+    <div class="payfacts">
+      <dl class="facts-table" id="payfacts"></dl>
+    </div>
+    <div class="client-box">
+      <h3>Working paying clients</h3>
+      <p id="client-links"></p>
+      <pre id="client-snippet"></pre>
+    </div>
+  </section>
+
+  <section id="track" aria-labelledby="track-h">
+    <div class="sec-head">
+      <h2 id="track-h">Track record</h2>
+      <p class="sec-sub">On-chain, verifiable, stated honestly.</p>
+    </div>
+    <div id="track-body"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <p class="foot-id" id="foot-id"></p>
+    <nav class="foot-links" id="foot-links" aria-label="Catalog surfaces"></nav>
+    <p class="foot-contact" id="foot-contact"></p>
+    <p class="foot-meta">No telemetry, no third-party scripts, no cookies, no CDN fonts — this page renders its entire catalog from its own <code>data.json</code>. Static site; deployed on Vercel.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function escAttr(s){ return esc(s); }
+  function fmtPrice(n){ return String(n); }
+
+  /* ---------- toast ---------- */
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(function(){ t.classList.remove("show"); }, 1400);
+  }
+
+  function copyText(txt, btn){
+    function done(){
+      toast("Copied to clipboard");
+      if(btn){ btn.classList.add("ok"); setTimeout(function(){ btn.classList.remove("ok"); }, 900); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ legacy(); });
+    } else { legacy(); }
+    function legacy(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      ta.remove(); done();
+    }
+  }
+  function bindCopy(){
+    var btns = document.querySelectorAll(".copy");
+    for (var i=0;i<btns.length;i++){
+      (function(b){
+        if (b.dataset.bound) return;
+        b.dataset.bound = "1";
+        b.addEventListener("click", function(){ copyText(b.dataset.copy, b); });
+      })(btns[i]);
+    }
+  }
+
+  /* ---------- renderers ---------- */
+  function renderHero(d){
+    $("#hero-summary").textContent = d.store.summary;
+    var a = $("#beacon-origin");
+    a.href = d.store.origin; a.textContent = d.store.origin;
+    var p = d.store.payment;
+    var facts = [
+      [d.skus.length + " SKUs", "live 402-gated endpoints, one payTo"],
+      ["USDC on Base", p.network + " · chainId " + p.chain_id],
+      ["Gasless buyer", "EIP-3009 transferWithAuthorization — no ETH needed"],
+      ["Failures never charged", "settlement only after the handler succeeds"]
+    ];
+    var ul = $("#hero-facts"); ul.innerHTML = "";
+    facts.forEach(function(f){
+      var li = document.createElement("li");
+      li.innerHTML = "<strong>" + esc(f[0]) + "</strong><span>" + esc(f[1]) + "</span>";
+      ul.appendChild(li);
+    });
+  }
+
+  function featuredCardHTML(s, tierLabel){
+    return '' +
+    '<article class="card f-card">' +
+      '<div class="card-top"><span class="tier">' + esc(tierLabel) + '</span>' +
+      '<span class="price">$' + fmtPrice(s.price_usdc) + '<em>/call</em></span></div>' +
+      '<h3>' + esc(s.name) + '</h3>' +
+      '<p class="one">' + esc(s.one_line) + '</p>' +
+      '<div class="ep"><code>' + esc(s.endpoint) + '</code>' +
+        '<button class="copy" type="button" data-copy="' + escAttr(s.endpoint) + '" aria-label="Copy endpoint URL for ' + escAttr(s.name) + '">copy</button></div>' +
+      '<details class="ex"><summary>Copy-paste example request</summary>' +
+        '<pre>' + esc(s.example) + '</pre>' +
+        '<button class="copy" type="button" data-copy="' + escAttr(s.example) + '" aria-label="Copy example request for ' + escAttr(s.name) + '">copy example</button></details>' +
+      '<p class="card-note">Call it unauthenticated &rarr; get the 402 challenge &rarr; sign (EIP-3009) &rarr; retry with <code>X-PAYMENT</code>.</p>' +
+    '</article>';
+  }
+  function renderFeatured(d){
+    $("#featured-rationale").textContent = d.featured_rationale || "";
+    var grid = $("#featured-grid"); grid.innerHTML = "";
+    d.featured.forEach(function(id){
+      var s = null;
+      for (var i=0;i<d.skus.length;i++){ if (d.skus[i].id === id){ s = d.skus[i]; break; } }
+      if (!s) return;
+      var tierLabel = "";
+      d.tiers.forEach(function(t){ if (t.id === s.tier) tierLabel = t.label; });
+      grid.insertAdjacentHTML("beforeend", featuredCardHTML(s, tierLabel));
+    });
+    bindCopy();
+  }
+
+  function rowHTML(s){
+    return '' +
+    '<div class="row" role="listitem" data-search="' + escAttr((s.name + " " + s.id + " " + s.endpoint + " " + s.one_line).toLowerCase()) + '">' +
+      '<div class="r-main">' +
+        '<span class="r-name">' + esc(s.name) + ' <span class="method m-' + esc(s.method) + '">' + esc(s.method) + '</span></span>' +
+        '<span class="r-one">' + esc(s.one_line) + '</span>' +
+      '</div>' +
+      '<div class="r-ep"><code>' + esc(s.endpoint) + '</code>' +
+        '<button class="copy" type="button" data-copy="' + escAttr(s.endpoint) + '" aria-label="Copy endpoint URL for ' + escAttr(s.name) + '">copy</button></div>' +
+      '<div class="r-price">$' + fmtPrice(s.price_usdc) + '<em>/call</em></div>' +
+    '</div>';
+  }
+  function renderCatalog(d){
+    $("#catalog-count").textContent = "All " + d.skus.length + " SKUs, auto-rendered from data.json, grouped by tier.";
+    var box = $("#catalog-groups"); box.innerHTML = "";
+    d.tiers.forEach(function(t){
+      var skus = d.skus.filter(function(s){ return s.tier === t.id; });
+      var sec = document.createElement("section");
+      sec.className = "tier-group";
+      sec.innerHTML = '<h3>' + esc(t.label) + ' <span class="count">(' + skus.length + ')</span></h3><div class="rows" role="list"></div>';
+      var rows = sec.querySelector(".rows");
+      skus.forEach(function(s){ rows.insertAdjacentHTML("beforeend", rowHTML(s)); });
+      box.appendChild(sec);
+    });
+    bindCopy();
+
+    $("#filter").addEventListener("input", function(e){
+      var q = e.target.value.trim().toLowerCase();
+      var groups = document.querySelectorAll(".tier-group");
+      var shown = 0;
+      groups.forEach(function(g){
+        var any = 0;
+        g.querySelectorAll(".row").forEach(function(r){
+          var hit = !q || r.getAttribute("data-search").indexOf(q) !== -1;
+          r.classList.toggle("hidden", !hit);
+          if (hit) any++;
+        });
+        g.classList.toggle("hidden", any === 0);
+        var total = g.querySelectorAll(".row").length;
+        g.querySelector(".count").textContent = q ? "(" + any + "/" + total + ")" : "(" + total + ")";
+        shown += any;
+      });
+      $("#empty").classList.toggle("hidden", shown !== 0);
+    });
+  }
+
+  function renderHow(d){
+    var p = d.store.payment;
+    $("#pricing-note").innerHTML =
+      "<strong>Prices are per single call.</strong> " + esc(p.pricing_note.split(". ").slice(1).join(". ")) +
+      " " + esc(p.guarantee);
+    $("#payfacts").innerHTML = "" +
+      '<div><dt>Currency</dt><dd>' + esc(p.currency) + ' (chain ' + esc(p.network) + ', chainId ' + esc(String(p.chain_id)) + ')</dd></div>' +
+      '<div><dt>Receiving address (payTo) — for every SKU</dt><dd><code>' + esc(p.pay_to) + '</code> ' +
+        '<button class="copy" type="button" data-copy="' + escAttr(p.pay_to) + '" aria-label="Copy payTo address">copy</button>' +
+        '<br><span class="dim">' + esc(p.pay_to_note) + '</span></dd></div>' +
+      '<div><dt>Asset</dt><dd>' + esc(p.asset_symbol) + ' <code>' + esc(p.asset) + '</code></dd></div>' +
+      '<div><dt>Protocol</dt><dd>' + esc(p.protocol) + '</dd></div>' +
+      '<div><dt>Facilitator</dt><dd><a href="' + escAttr(p.facilitator) + '" rel="noopener">' + esc(p.facilitator) + '</a> — discovery: <a href="' + escAttr(p.facilitator_discovery) + '" rel="noopener">/discovery/resources</a></dd></div>' +
+      '<div><dt>Flow</dt><dd>' + esc(p.mechanism) + '</dd></div>';
+    var L = d.store.links;
+    $("#client-links").innerHTML =
+      'From the catalog mirror: <a href="' + escAttr(L.client_example) + '" rel="noopener">examples/agent-client.mjs</a> (official x402 TypeScript SDK) · ' +
+      '<a href="' + escAttr(L.cdp_client_example) + '" rel="noopener">examples/cdp-client.mjs</a> (Coinbase CDP wallet). Any x402-capable client works.';
+    $("#client-snippet").textContent =
+      'import { wrapFetchWithPaymentFromConfig } from "@x402/fetch";\n' +
+      'import { ExactEvmScheme } from "@x402/evm";\n' +
+      'import { privateKeyToAccount } from "viem/accounts";\n\n' +
+      'const account = privateKeyToAccount(process.env.PRIVATE_KEY);\n' +
+      'const fetchWithPayment = wrapFetchWithPaymentFromConfig(fetch, {\n' +
+      '  schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(account) }],\n' +
+      '});\n\n' +
+      '// $0.01 cited quick brief — the SDK handles 402 -> sign EIP-3009 -> retry for you\n' +
+      'const res = await fetchWithPayment(\n' +
+      '  "' + d.store.origin + '/api/x402/quick-brief",\n' +
+      '  { method: "POST", headers: { "content-type": "application/json" },\n' +
+      '    body: JSON.stringify({ topic: "What changed in the Base ecosystem this week?" }) });\n' +
+      'const data = await res.json();\n' +
+      'console.log(res.headers.get("PAYMENT-RESPONSE")); // on-chain settlement receipt';
+    bindCopy();
+  }
+
+  function renderTrack(d){
+    var t = d.store.track_record, L = d.store.links;
+    $("#track-body").innerHTML = "" +
+      '<div class="track-grid">' +
+        '<div class="t-stat"><strong>' + esc(String(t.settled_sales)) + '</strong><span>settled sales</span></div>' +
+        '<div class="t-stat"><strong>' + esc(t.total_usdc_settled) + '</strong><span>USDC lifetime settled</span></div>' +
+        '<div class="t-stat"><strong>' + esc(t.first_settled_sale) + '</strong><span>first settled sale</span></div>' +
+        '<div class="t-stat"><strong>' + (t.repeat_buyer ? "yes" : "no") + '</strong><span>repeat buyer</span></div>' +
+      '</div>' +
+      '<p class="t-comp">' + esc(t.composition_disclosure) + '</p>' +
+      '<p class="t-verify">' + esc(t.verify) + ' <a href="' + escAttr(L.pay_to_basescan) + '" rel="noopener">payTo on Basescan &rarr;</a></p>' +
+      '<p class="t-src">Source: ' + esc(t.source) + '. Earliest settlement txs: ' +
+        t.settlement_txs.map(function(x){ return '<code>' + esc(x) + '</code>'; }).join(" ") + '</p>';
+  }
+
+  function renderFooter(d){
+    var L = d.store.links;
+    $("#foot-id").innerHTML = "<strong>" + esc(d.store.name) + "</strong> — the human-readable storefront of the " +
+      esc(d.store.manifest_name) + " catalog: " + esc(String(d.skus.length)) + " pay-per-call AI APIs over x402 " +
+      "(USDC on Base, gasless EIP-3009). Maintained from a public catalog mirror; the live 402 challenge on any endpoint is always authoritative.";
+    var links = [
+      ["GitHub catalog mirror", L.github_mirror],
+      ["PayAPI listings (facilitator discovery)", L.payapi_listings],
+      ["llms.txt", L.llms_txt],
+      ["agents.json", L.agents_json],
+      ["openapi.json", L.openapi_json],
+      ["Funnel telemetry (metrics)", L.metrics],
+      ["Facilitator discovery", L.facilitator_discovery],
+      ["payTo on Basescan", L.pay_to_basescan]
+    ];
+    $("#foot-links").innerHTML = links.map(function(l){
+      return '<a href="' + escAttr(l[1]) + '" rel="noopener">' + esc(l[0]) + '</a>';
+    }).join("");
+    $("#foot-contact").textContent = L.contact_note;
+  }
+
+  function beaconCheck(d){
+    var chip = $("#beacon-chip"), status = $("#beacon-status");
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 7000);
+    fetch(d.store.origin + "/llms.txt", { mode: "no-cors", signal: ctrl.signal })
+      .then(function(){
+        chip.dataset.state = "live"; chip.textContent = "beacon: live";
+        status.textContent = "auto-checked from your browser — reachable.";
+      })
+      .catch(function(){
+        chip.dataset.state = "down"; chip.textContent = "beacon: unreachable";
+        status.textContent = "auto-check could not reach the beacon from your browser — open the origin directly to verify.";
+      })
+      .finally(function(){ clearTimeout(timer); });
+  }
+
+  /* ---------- boot ---------- */
+  fetch("data.json", { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(d){
+      renderHero(d); renderFeatured(d); renderCatalog(d);
+      renderHow(d); renderTrack(d); renderFooter(d);
+      beaconCheck(d);
+    })
+    .catch(function(e){
+      $("#hero-summary").textContent = "Failed to load data.json (" + e.message + "). This page renders its entire catalog from data.json — reload, or inspect the repo.";
+    });
+})();
+</script>
+</body>
+</html>
