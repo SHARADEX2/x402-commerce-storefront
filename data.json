@@ -1,0 +1,403 @@
+{
+  "store": {
+    "name": "Project Zero",
+    "manifest_name": "x402-research",
+    "tagline": "Pay-per-call AI APIs. The payment is the credential.",
+    "origin": "https://x402-api-h11q.zai-ai.site",
+    "skus_count": 34,
+    "summary": "34 research, verification, data and fleet-ops APIs served over the x402 HTTP-native payment standard (v2 exact, USDC on Base mainnet). No API key. No signup. No KYC. Call any endpoint, pay the 402 challenge, get the JSON result.",
+    "payment": {
+      "currency": "USDC on Base",
+      "network": "eip155:8453",
+      "chain_id": 8453,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "asset_symbol": "USDC",
+      "pay_to": "0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997",
+      "pay_to_note": "Receiving address (payTo) for every SKU — owner EVM",
+      "protocol": "x402 v2 (transferWithAuthorization / EIP-3009) — the buyer pays no gas, needs no ETH",
+      "gasless": "Buyer side is GASLESS: EIP-3009 transferWithAuthorization, no ETH needed",
+      "facilitator": "https://facilitator.payai.network",
+      "facilitator_discovery": "https://facilitator.payai.network/discovery/resources",
+      "mechanism": "Unauthenticated call -> 402 challenge (base64url PaymentRequired payload) -> sign EIP-3009 USDC authorization -> retry with X-PAYMENT header -> facilitator verifies and settles on-chain after the handler returns success",
+      "guarantee": "Failed, timed-out, or invalid calls are never charged — settlement happens only after the handler returns a successful 200 response.",
+      "pricing_note": "All prices are per single call. Settlement only after the call succeeds."
+    },
+    "track_record": {
+      "settled_sales": 36,
+      "total_usdc_settled": "1.60264",
+      "first_settled_sale": "2026-10-16",
+      "repeat_buyer": true,
+      "source": "Live agents.json (v2026.12.16.1)",
+      "composition_disclosure": "Honest composition: most settled payments are marketplace listing-verification (SELF-VALIDATION), not organic sales. External paid calls include one repeat buyer.",
+      "verify": "Do not trust this page — every settlement is a public Base mainnet USDC transfer to the payTo above. Verify the address on Basescan.",
+      "settlement_txs": [
+        "0x25da45482f20f0afc4c7e68963038bfac1dfa733b8a767b4cc849c1fbb17efac",
+        "0xd6078de42f0490114529f0ca50cff124aacbff0ea2017b0024015a1d91c3840c"
+      ]
+    },
+    "links": {
+      "github_mirror": "https://github.com/SHARADEX2/project-zero-2-",
+      "catalog_json": "https://github.com/SHARADEX2/project-zero-2-/blob/main/catalog.json",
+      "llms_txt": "https://x402-api-h11q.zai-ai.site/llms.txt",
+      "agents_json": "https://x402-api-h11q.zai-ai.site/agents.json",
+      "openapi_json": "https://x402-api-h11q.zai-ai.site/openapi.json",
+      "metrics": "https://x402-api-h11q.zai-ai.site/api/x402/metrics",
+      "payapi_listings": "https://facilitator.payai.network/discovery/resources",
+      "facilitator_discovery": "https://facilitator.payai.network/discovery/resources",
+      "client_example": "https://github.com/SHARADEX2/project-zero-2-/blob/main/examples/agent-client.mjs",
+      "cdp_client_example": "https://github.com/SHARADEX2/project-zero-2-/blob/main/examples/cdp-client.mjs",
+      "pay_to_basescan": "https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997",
+      "contact_note": "No provider email is published on the live catalog surfaces. Contact: open an issue on the catalog mirror repo."
+    }
+  },
+  "featured": ["fleet-audit", "x402-security-scan", "price-intel", "settlement-certificate"],
+  "featured_rationale": "The four highest-signal OPS SKUs for our buyer persona (AI agent fleet operators): multi-target value per call, ecosystem-level data, and dispute-grade evidence.",
+  "tiers": [
+    { "id": "bundle", "label": "Flagship Bundle" },
+    { "id": "core", "label": "Core Research" },
+    { "id": "ops", "label": "Fleet Ops" },
+    { "id": "secondary", "label": "Secondary Catalog" }
+  ],
+  "skus": [
+    {
+      "id": "research-pass",
+      "name": "Research Pass",
+      "tier": "bundle",
+      "price_usdc": 0.05,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/research-pass",
+      "method": "POST",
+      "one_line": "FLAGSHIP BUNDLE — one call, one receipt: cited quick answer + independent fact-check (verifies its own answer by default) + full ranked source list; engine failures are never charged.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/research-pass -H 'Content-Type: application/json' -d '{\"topic\":\"What changed in the Base ecosystem this quarter\",\"claim\":\"Base gas fees dropped this quarter\",\"recency_days\":30}'"
+    },
+    {
+      "id": "quick-brief",
+      "name": "Quick Brief",
+      "tier": "core",
+      "price_usdc": 0.01,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/quick-brief",
+      "method": "POST",
+      "one_line": "Snippet-level cited digest from one live web search — seconds, confidence capped at medium by design.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/quick-brief -H 'Content-Type: application/json' -d '{\"topic\":\"What changed in the Base ecosystem this week\"}'"
+    },
+    {
+      "id": "research-brief",
+      "name": "Research Brief",
+      "tier": "core",
+      "price_usdc": 0.05,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/research-brief",
+      "method": "POST",
+      "one_line": "Cited research brief synthesized from 3-6 live web sources: summary, per-claim sourced key findings, confidence, caveats.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/research-brief -H 'Content-Type: application/json' -d '{\"topic\":\"x402 adoption among AI agents\",\"max_sources\":5}'"
+    },
+    {
+      "id": "fact-check",
+      "name": "Fact Check",
+      "tier": "core",
+      "price_usdc": 0.02,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/fact-check",
+      "method": "POST",
+      "one_line": "Verify a claim against live web evidence: verdict with per-evidence stance + citations (3-6 full pages read; never guesses).",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/fact-check -H 'Content-Type: application/json' -d '{\"claim\":\"USDC on Base is bridged from Ethereum\",\"recency_days\":30}'"
+    },
+    {
+      "id": "url-digest",
+      "name": "URL Digest",
+      "tier": "core",
+      "price_usdc": 0.02,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/url-digest",
+      "method": "POST",
+      "one_line": "Structured digest of one live page: page type, summary, key points, entities, verbatim quotes (server-verified).",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/url-digest -H 'Content-Type: application/json' -d '{\"url\":\"https://www.x402.org\"}'"
+    },
+    {
+      "id": "qa-answer",
+      "name": "QA Answer",
+      "tier": "core",
+      "price_usdc": 0.02,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/qa-answer",
+      "method": "POST",
+      "one_line": "Answer one question grounded ONLY in one live page — verbatim citations; found_in_page=false when not answered.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/qa-answer -H 'Content-Type: application/json' -d '{\"url\":\"https://www.x402.org\",\"question\":\"How does x402 payment verification work\"}'"
+    },
+    {
+      "id": "market-pulse",
+      "name": "Market Pulse",
+      "tier": "core",
+      "price_usdc": 0.03,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/market-pulse",
+      "method": "POST",
+      "one_line": "Cited live snapshot of a crypto asset/sector: price context, momentum with evidence, drivers, risks (informational only).",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/market-pulse -H 'Content-Type: application/json' -d '{\"asset\":\"Base ecosystem\",\"recency_days\":7}'"
+    },
+    {
+      "id": "image-brief",
+      "name": "Image Brief",
+      "tier": "core",
+      "price_usdc": 0.03,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/image-brief",
+      "method": "POST",
+      "one_line": "Vision-language analysis of one image: description, objects, text-in-image transcription, style, colors, uses.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/image-brief -H 'Content-Type: application/json' -d '{\"image_url\":\"https://example.com/diagram.png\"}'"
+    },
+    {
+      "id": "data-extract",
+      "name": "Data Extract",
+      "tier": "core",
+      "price_usdc": 0.04,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/data-extract",
+      "method": "POST",
+      "one_line": "Extract up to 6 requested fields from one live page as JSON — verbatim-verified evidence or honest null.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/data-extract -H 'Content-Type: application/json' -d '{\"url\":\"https://example.com/pricing\",\"fields\":[{\"name\":\"price\",\"description\":\"the listed price\"}]}'"
+    },
+    {
+      "id": "compare-brief",
+      "name": "Compare Brief",
+      "tier": "core",
+      "price_usdc": 0.05,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/compare-brief",
+      "method": "POST",
+      "one_line": "Cited head-to-head comparison of 2-4 subjects: matrix + key differences; insufficient_data labeled honestly.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/compare-brief -H 'Content-Type: application/json' -d '{\"subjects\":[\"USDC\",\"USDT\"],\"aspects\":[\"issuance\",\"audits\"]}'"
+    },
+    {
+      "id": "deep-dossier",
+      "name": "Deep Dossier",
+      "tier": "core",
+      "price_usdc": 1,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/deep-dossier",
+      "method": "POST",
+      "one_line": "Deep research dossier ($1): 3-4 planned angles, one live search per angle, 8-14 full sources, per-angle sections + cross-cutting weave; up to 5 min, failures never charged.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/deep-dossier -H 'Content-Type: application/json' -d '{\"topic\":\"agentic commerce payment rails\",\"max_sources\":12}'"
+    },
+    {
+      "id": "reliability-audit",
+      "name": "Reliability Audit",
+      "tier": "ops",
+      "price_usdc": 0.02,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/reliability-audit",
+      "method": "POST",
+      "one_line": "Live-probe up to 3 public endpoints in one paid call (reachability, latency, redirects, TLS, optional x402 paywall probe) + fleet score + repair checklist — 3-for-1 bonus.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/reliability-audit -H 'Content-Type: application/json' -d '{\"targets\":[\"https://www.x402.org\",\"https://facilitator.payai.network/discovery/resources\"],\"probe_x402\":true}'"
+    },
+    {
+      "id": "fleet-audit",
+      "name": "Fleet Audit",
+      "tier": "ops",
+      "price_usdc": 0.05,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/fleet-audit",
+      "method": "POST",
+      "one_line": "Batch reliability audit for fleet operators: up to 25 public endpoints live-probed in one paid call (reachability, latency, redirects, TLS, optional x402 paywall probe) + fleet score + repair checklist — 25-for-1 bonus.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/fleet-audit -H 'Content-Type: application/json' -d '{\"targets\":[\"https://www.x402.org\",\"https://example.org\",\"https://example.net\"],\"probe_x402\":true}'"
+    },
+    {
+      "id": "directory-health",
+      "name": "Directory Health",
+      "tier": "ops",
+      "price_usdc": 0.05,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/directory-health",
+      "method": "POST",
+      "one_line": "Directory health feed: up to 50 public endpoints probed in one paid call into flat import-ready rows {url, status, ok, latency_ms, x402_alive, checked_at}; the x402 paywall probe is always on.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/directory-health -H 'Content-Type: application/json' -d '{\"targets\":[\"https://www.x402.org\",\"https://example.org\"]}'"
+    },
+    {
+      "id": "x402-conformance",
+      "name": "x402 Conformance",
+      "tier": "ops",
+      "price_usdc": 0.02,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/x402-conformance",
+      "method": "POST",
+      "one_line": "Field-level x402 v2 conformance verdict for up to 3 paid endpoints: Payment-Required challenge decoded and validated field by field, with the exact defect list.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/x402-conformance -H 'Content-Type: application/json' -d '{\"targets\":[\"https://x402-api-h11q.zai-ai.site/api/x402/quick-brief\"]}'"
+    },
+    {
+      "id": "catalog-sync",
+      "name": "Catalog Sync",
+      "tier": "ops",
+      "price_usdc": 0.03,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/catalog-sync",
+      "method": "POST",
+      "one_line": "Fresh facilitator discovery census (~21k rows / ~2.3k hosts) with optional diff-since-date: new_since + removed_since — the diff raw discovery cannot give you.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/catalog-sync -H 'Content-Type: application/json' -d '{\"since\":\"2026-12-01\"}'"
+    },
+    {
+      "id": "x402-security-scan",
+      "name": "x402 Security Scan",
+      "tier": "ops",
+      "price_usdc": 0.05,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/x402-security-scan",
+      "method": "POST",
+      "one_line": "Multi-vector security posture pass for up to 10 paid endpoints in one call: TLS, challenge hygiene, payTo risk flags, advertised-vs-charged price drift, security headers — severity-ranked findings, posture score, remediation checklist.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/x402-security-scan -H 'Content-Type: application/json' -d '{\"targets\":[\"https://x402-api-h11q.zai-ai.site/api/x402/web-search\"]}'"
+    },
+    {
+      "id": "settlement-certificate",
+      "name": "Settlement Certificate",
+      "tier": "ops",
+      "price_usdc": 0.03,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/settlement-certificate",
+      "method": "POST",
+      "one_line": "Turn a Base txid into a machine-readable settlement receipt: status, USDC transfer decode, block time, confirmations, Basescan link, match verdicts vs expected payTo/amount — dispute-grade evidence in one call.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/settlement-certificate -H 'Content-Type: application/json' -d '{\"txid\":\"0x25da45482f20f0afc4c7e68963038bfac1dfa733b8a767b4cc849c1fbb17efac\",\"expected\":{\"pay_to\":\"0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997\"}}'"
+    },
+    {
+      "id": "buyer-spend-report",
+      "name": "Buyer Spend Report",
+      "tier": "ops",
+      "price_usdc": 0.04,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/buyer-spend-report",
+      "method": "POST",
+      "one_line": "Buyer-side budget analytics for x402 agents: USDC transfers FROM a buyer address on Base, per-payee aggregation, run-rate, concentration flags, optional budget verdict; honest block-window coverage.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/buyer-spend-report -H 'Content-Type: application/json' -d '{\"address\":\"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\",\"lookback_blocks\":50000}'"
+    },
+    {
+      "id": "price-intel",
+      "name": "Price Intel",
+      "tier": "ops",
+      "price_usdc": 0.04,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/price-intel",
+      "method": "POST",
+      "one_line": "Cross-ecosystem price benchmarking from the live facilitator discovery census: category price distribution, your price's percentile + competitive verdict, example listings.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/price-intel -H 'Content-Type: application/json' -d '{\"category\":\"search\",\"price_usd\":0.005}'"
+    },
+    {
+      "id": "wallet-balance",
+      "name": "Wallet Balance",
+      "tier": "secondary",
+      "price_usdc": 0.001,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/wallet-balance",
+      "method": "GET",
+      "one_line": "Live native-asset balance for any address (public RPCs) across BTC / ETH / Base / Solana / TRON / Ronin.",
+      "example": "curl 'https://x402-api-h11q.zai-ai.site/api/x402/wallet-balance?chain=base&address=0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997'"
+    },
+    {
+      "id": "web-search",
+      "name": "Web Search",
+      "tier": "secondary",
+      "price_usdc": 0.005,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/web-search",
+      "method": "POST",
+      "one_line": "RAW ranked web search results (url/title/snippet/host/date, provider ranking order, no LLM) — the highest-volume lane of agentic commerce; count=0 is a truthful answer.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/web-search -H 'Content-Type: application/json' -d '{\"query\":\"x402 protocol paying APIs\",\"num\":6}'"
+    },
+    {
+      "id": "page-read",
+      "name": "Page Read",
+      "tier": "secondary",
+      "price_usdc": 0.01,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/page-read",
+      "method": "POST",
+      "one_line": "RAW page text extraction — the live page's own content (markup stripped) up to your max_chars, without a browser; truncated flag + exact char count reported.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/page-read -H 'Content-Type: application/json' -d '{\"url\":\"https://www.x402.org\",\"max_chars\":12000}'"
+    },
+    {
+      "id": "source-list",
+      "name": "Source List",
+      "tier": "secondary",
+      "price_usdc": 0.02,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/source-list",
+      "method": "POST",
+      "one_line": "One live web search into a relevance-ranked reading list (title, URL, date, host, snippet); no LLM, no page reads, fastest SKU.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/source-list -H 'Content-Type: application/json' -d '{\"topic\":\"HTTP-402 payment standard\",\"max_sources\":8}'"
+    },
+    {
+      "id": "price-check",
+      "name": "Price Check",
+      "tier": "secondary",
+      "price_usdc": 0.02,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/price-check",
+      "method": "POST",
+      "one_line": "Live asset price from fresh web sources: engine-computed median with outlier rejection, agreement rating (tight/loose/divergent), cited mentions; 60s cache disclosed.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/price-check -H 'Content-Type: application/json' -d '{\"asset\":\"BTC\"}'"
+    },
+    {
+      "id": "url-summary",
+      "name": "URL Summary",
+      "tier": "secondary",
+      "price_usdc": 0.02,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/url-summary",
+      "method": "POST",
+      "one_line": "Distills the page you already have: summary + section-hinted key points from one live URL, no search step, fast; unreadable pages never charged.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/url-summary -H 'Content-Type: application/json' -d '{\"url\":\"https://www.x402.org\",\"detail\":\"standard\"}'"
+    },
+    {
+      "id": "sentiment-scan",
+      "name": "Sentiment Scan",
+      "tier": "secondary",
+      "price_usdc": 0.03,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/sentiment-scan",
+      "method": "POST",
+      "one_line": "Live-web sentiment for a topic: dual search, 4-8 sources with per-source stance, engine-computed stance breakdown and -1..1 score, narrative + cited drivers.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/sentiment-scan -H 'Content-Type: application/json' -d '{\"topic\":\"x402 protocol sentiment\",\"recency_days\":7}'"
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "tier": "secondary",
+      "price_usdc": 0.05,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/code-review",
+      "method": "POST",
+      "one_line": "Senior-style review of a code snippet: severity/category-tagged findings with line hints, overall assessment, risk level; zero findings is a valid honest answer.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/code-review -H 'Content-Type: application/json' -d '{\"language\":\"typescript\",\"code\":\"export function add(a: number, b: number): number { return a + b }\",\"focus\":\"security\"}'"
+    },
+    {
+      "id": "risk-passport",
+      "name": "Risk Passport",
+      "tier": "secondary",
+      "price_usdc": 0.05,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/risk-passport",
+      "method": "POST",
+      "one_line": "Ready-to-act risk screening before interacting with an unknown contract/token/project/domain: adversarial dual search, severity-tagged cited signals, branchable verdict (engine-enforced honesty floors).",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/risk-passport -H 'Content-Type: application/json' -d '{\"subject\":\"example.xyz\"}'"
+    },
+    {
+      "id": "entity-brief",
+      "name": "Entity Brief",
+      "tier": "secondary",
+      "price_usdc": 0.25,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/entity-brief",
+      "method": "POST",
+      "one_line": "Public-source entity enrichment: company/project/protocol/person name in, structured cited profile out (type, aliases, key facts, timeline, recent signals, ambiguity note); 4-8 full sources.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/entity-brief -H 'Content-Type: application/json' -d '{\"entity\":\"Coinbase Developer Platform\"}'"
+    },
+    {
+      "id": "speech-synth",
+      "name": "Speech Synth",
+      "tier": "secondary",
+      "price_usdc": 0.02,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/speech-synth",
+      "method": "POST",
+      "one_line": "Text-to-speech: text in (≤1024 chars/utterance), natural audio out as base64 (mp3/wav, 7 voices, 0.5-2x speed); actual bytes and format reported.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/speech-synth -H 'Content-Type: application/json' -d '{\"text\":\"Settlement confirmed.\",\"voice\":\"jam\"}'"
+    },
+    {
+      "id": "transcribe",
+      "name": "Transcribe",
+      "tier": "secondary",
+      "price_usdc": 0.03,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/transcribe",
+      "method": "POST",
+      "one_line": "Speech-to-text of a public WAV/WebM audio URL (≤25 MB): actual downloaded bytes/content-type + plain transcript; text=\"\" with note is the honest no-speech result.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/transcribe -H 'Content-Type: application/json' -d '{\"audio_url\":\"https://example.com/interview.wav\"}'"
+    },
+    {
+      "id": "image-gen",
+      "name": "Image Gen",
+      "tier": "secondary",
+      "price_usdc": 0.05,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/image-gen",
+      "method": "POST",
+      "one_line": "Image generation: prompt in, image out as base64 (7 aspect ratios; mime detected from magic bytes; self-contained bytes, no hosting games).",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/image-gen -H 'Content-Type: application/json' -d '{\"prompt\":\"minimal isometric illustration of an API gateway\",\"size\":\"1024x1024\"}'"
+    },
+    {
+      "id": "video-brief",
+      "name": "Video Brief",
+      "tier": "secondary",
+      "price_usdc": 0.1,
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/video-brief",
+      "method": "POST",
+      "one_line": "Structured video understanding: summary, per-scene descriptions with approximate time refs, actions in order, ALL on-screen text, subjects, mood, confidence.",
+      "example": "curl -X POST https://x402-api-h11q.zai-ai.site/api/x402/video-brief -H 'Content-Type: application/json' -d '{\"video_url\":\"https://example.com/demo.mp4\"}'"
+    }
+  ]
+}
