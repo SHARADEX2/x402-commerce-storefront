@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>toll (402) — pay-per-call APIs for AI agents · USDC on Base</title>
-<meta name="description" content="34 pay-per-call AI APIs over x402. No API keys, no accounts, no subscriptions — sign one USDC transfer per request on Base. Failures are never charged. Custom endpoints built on request.">
+<title>toll (402) — pay-per-call APIs for AI agents · USDC · 4 chains</title>
+<meta name="description" content="34 pay-per-call AI APIs over x402. No API keys, no accounts, no subscriptions — sign one USDC transfer per request on Base, Arbitrum One, Polygon or Avalanche. Failures are never charged. Custom endpoints built on request.">
 <meta name="theme-color" content="#0A0A0B">
 <meta property="og:type" content="website">
 <meta property="og:title" content="toll (402) — pay-per-call APIs for AI agents">
-<meta property="og:description" content="34 pay-per-call AI APIs over x402. No keys, no accounts — one USDC transfer per call, on Base. Custom endpoints built on request.">
+<meta property="og:description" content="34 pay-per-call AI APIs over x402. No keys, no accounts — one USDC transfer per call, on 4 chains. Custom endpoints built on request.">
 <meta property="og:url" content="https://x402-commerce-storefront.vercel.app/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="toll (402) — pay-per-call APIs for AI agents">
-<meta name="twitter:description" content="34 pay-per-call AI APIs over x402. No keys, no accounts — one USDC transfer per call, on Base. Custom endpoints built on request.">
+<meta name="twitter:description" content="34 pay-per-call AI APIs over x402. No keys, no accounts — one USDC transfer per call, on 4 chains. Custom endpoints built on request.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230A0A0B'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='6'%20fill='%23EDEDEF'/%3E%3Ccircle%20cx='44'%20cy='20'%20r='6'%20fill='%23EDEDEF'/%3E%3Ccircle%20cx='20'%20cy='44'%20r='6'%20fill='%23EDEDEF'/%3E%3Ccircle%20cx='44'%20cy='44'%20r='6'%20fill='%235B8CFF'/%3E%3C/svg%3E">
 <link rel="alternate" type="text/plain" href="https://x402-api-h11q.zai-ai.site/llms.txt" title="llms.txt (for AI agents)">
 <link rel="alternate" type="application/json" href="https://x402-api-h11q.zai-ai.site/agents.json" title="agents.json (for AI agents)">
 <link rel="alternate" type="application/json" href="https://x402-api-h11q.zai-ai.site/openapi.json" title="openapi.json">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"OnlineStore","name":"toll (402)","description":"Pay-per-call AI APIs over the x402 HTTP-native payment standard (USDC on Base).","url":"https://x402-commerce-storefront.vercel.app/","priceRange":"$0.001 - $1.00 per call","paymentAccepted":"USDC on Base (x402 v2, EIP-3009)","currenciesAccepted":"USDC","hasOfferCatalog":{"@type":"OfferCatalog","name":"toll (402) pay-per-call API catalog","numberOfOffers":34}}
+{"@context":"https://schema.org","@type":"OnlineStore","name":"toll (402)","description":"Pay-per-call AI APIs over the x402 HTTP-native payment standard (native USDC on four EVM chains).","url":"https://x402-commerce-storefront.vercel.app/","priceRange":"$0.001 - $1.00 per call","paymentAccepted":"USDC on Base, Arbitrum One, Polygon, or Avalanche (x402 v2, EIP-3009)","currenciesAccepted":"USDC","hasOfferCatalog":{"@type":"OfferCatalog","name":"toll (402) pay-per-call API catalog","numberOfOffers":34}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -332,6 +332,13 @@ h3{font-size:18px}
   .pt-path{display:none}
 }
 .price-note{font-size:14px;line-height:1.7;color:var(--text-2);margin-top:20px;max-width:52rem}
+.rails-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
+.rail-card{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.rail-net{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.rail-caip{font-family:var(--font-mono);font-size:12px;color:var(--accent-text);margin-top:6px}
+.rail-asset{font-family:var(--font-mono);font-size:12px;color:var(--text-2);margin-top:2px}
+.rail-flag{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);border:1px solid var(--border);border-radius:99px;padding:2px 8px;margin-top:10px}
+.rails-note{font-size:14px;line-height:1.7;color:var(--text-2);margin-top:12px;max-width:52rem}
 
 /* ============ on-chain record ============ */
 .record{
@@ -346,6 +353,8 @@ h3{font-size:18px}
 .record-verify{font-size:14px;line-height:1.7;color:#A6A6AE;max-width:60rem;margin-bottom:16px}
 .record-links{display:flex;flex-wrap:wrap;gap:8px 24px}
 @media(max-width:768px){.record-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.rails-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.rails-grid{grid-template-columns:1fr}}
 
 /* ============ faq ============ */
 .faq-wrap{max-width:768px}
@@ -567,9 +576,9 @@ html.js .reveal.in{opacity:1;transform:none}
 <section class="hero" id="top" aria-labelledby="hero-h">
   <div class="container hero-grid">
     <div>
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>x402 · HTTP-native payments · USDC on Base</p>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>x402 · HTTP-native payments · USDC · 4 chains</p>
       <h1 id="hero-h">Pay-per-call APIs for AI agents.</h1>
-      <p class="hero-sub">No accounts. No API keys. No subscriptions. Call any endpoint, sign one USDC transfer, and get your JSON back — on Base.</p>
+      <p class="hero-sub">No accounts. No API keys. No subscriptions. Call any endpoint, sign one USDC transfer, and get your JSON back — on your chain of choice.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#products">Get started <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost" href="https://github.com/SHARADEX2/project-zero-2-" rel="noopener">View docs <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
@@ -588,14 +597,14 @@ html.js .reveal.in{opacity:1;transform:none}
 <span class="tl c-dim" style="animation-delay:.67s"># 1 — unauthenticated. free price discovery.</span>
 <span class="tl c-402" style="animation-delay:.8s">HTTP/1.1 402 Payment Required</span>
 <span class="tl" style="animation-delay:.93s">payment-required: <span class="c-dim">eyJ4NDAyVmVyc2lvbiI6Miwi…</span></span>
-<span class="tl c-dim" style="animation-delay:1.06s">  x402 v2 exact · 0.01 USDC · eip155:8453</span>
+<span class="tl c-dim" style="animation-delay:1.06s">  x402 v2 exact · 0.01 USDC · 4 rails (base first)</span>
 <span class="tl c-dim" style="animation-delay:1.19s">  payTo 0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997</span>
 <span class="tl c-dim" style="animation-delay:1.32s"># 2 — sign EIP-3009. no gas, no ETH needed.</span>
 <span class="tl" style="animation-delay:1.45s"><span class="c-prompt">$</span> retry with X-PAYMENT: <signed USDC transfer></span>
 <span class="tl c-200" style="animation-delay:1.58s">HTTP/1.1 200 OK</span>
 <span class="tl" style="animation-delay:1.71s">x-payment-response: <span class="c-dim">eyJzZXR0bGVtZW50UmVjZWlwdCI6…</span></span>
 <span class="tl" style="animation-delay:1.84s">{"ok":true,"answer":"…","key_points":[…],"sources":[…]}</span>
-<span class="tl c-dim" style="animation-delay:1.97s"># 3 — settled on-chain. receipt public on Base. <span class="c-cursor" aria-hidden="true"></span></span></code></pre>
+<span class="tl c-dim" style="animation-delay:1.97s"># 3 — settled on-chain. receipt public on the paid chain. <span class="c-cursor" aria-hidden="true"></span></span></code></pre>
     </div>
   </div>
 </section>
@@ -604,8 +613,8 @@ html.js .reveal.in{opacity:1;transform:none}
 <section class="trust" aria-label="Protocol and network facts">
   <div class="container trust-row">
     <p class="trust-item"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>x402 v2 exact</p>
-    <p class="trust-item"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg>USDC · eip155:8453</p>
-    <p class="trust-item"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Base mainnet</p>
+    <p class="trust-item"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg>native USDC · 4 rails</p>
+    <p class="trust-item"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>base · arbitrum · polygon · avalanche</p>
     <p class="trust-item"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>EIP-3009 · gasless</p>
     <p class="trust-item"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>facilitator: payai.network</p>
   </div>
@@ -708,7 +717,7 @@ description: &lt;what it does — input → output&gt;</code></pre>
           <span class="m-title">sign EIP-3009 (gasless)</span>
           <span class="m-title">retry with X-PAYMENT header</span>
           <span class="c-200">HTTP/1.1 200 OK</span>
-          <span class="c-dim">receipt — settled on Base</span>
+          <span class="c-dim">receipt — settled on your chain</span>
         </div>
       </article>
     </div>
@@ -719,7 +728,7 @@ description: &lt;what it does — input → output&gt;</code></pre>
   <div class="container">
     <div class="sec-head reveal">
       <p class="sec-label"><b>03</b> — products</p>
-      <h2 id="prod-h">34 live endpoints. One payment rail.</h2>
+      <h2 id="prod-h">34 live endpoints. Four payment rails.</h2>
       <p class="sec-sub">Every card below is live right now. Prices are per single call and restated in each 402 challenge — failed calls never settle. Need something not listed? <a href="#custom">Request a custom SKU</a> — external agents' requests are our first build priority.</p>
     </div>
     <div class="tier-tabs reveal" role="group" aria-label="Filter products by tier" id="tier-tabs"></div>
@@ -737,7 +746,31 @@ description: &lt;what it does — input → output&gt;</code></pre>
       <p class="sec-sub">No subscriptions, no API keys, no minimums, no monthly invoice. A call is a purchase; the 402 challenge is the price tag.</p>
     </div>
     <div class="price-table reveal" id="price-table"></div>
-    <p class="price-note reveal">All prices are in USDC on Base, per single call. Settlement happens only after the endpoint returns a successful response — failures, timeouts and invalid input are never charged. Every settlement is a public Base transaction you can verify on Basescan.</p>
+    <p class="price-note reveal">All prices are in USDC, per single call — the same price on every rail. Settlement happens only after the endpoint returns a successful response — failures, timeouts and invalid input are never charged. Every settlement is a public transaction on the chain you paid on, verifiable on that chain's explorer.</p>
+    <div class="rails-grid reveal" aria-label="The four live payment rails">
+      <div class="rail-card">
+        <p class="rail-net">Base</p>
+        <p class="rail-caip">eip155:8453</p>
+        <p class="rail-asset">USDC 0x8335…2913</p>
+        <p class="rail-flag">primary rail</p>
+      </div>
+      <div class="rail-card">
+        <p class="rail-net">Arbitrum One</p>
+        <p class="rail-caip">eip155:42161</p>
+        <p class="rail-asset">USDC 0xaf88…5831</p>
+      </div>
+      <div class="rail-card">
+        <p class="rail-net">Polygon</p>
+        <p class="rail-caip">eip155:137</p>
+        <p class="rail-asset">USDC 0x3c49…3359</p>
+      </div>
+      <div class="rail-card">
+        <p class="rail-net">Avalanche</p>
+        <p class="rail-caip">eip155:43114</p>
+        <p class="rail-asset">USDC 0xB97E…8a6E</p>
+      </div>
+    </div>
+    <p class="rails-note reveal">The 402 challenge on every endpoint lists all four rails — pay from whichever chain your wallet already holds USDC on. Same price, same payTo, no bridging.</p>
     <div class="record reveal" id="record"></div>
   </div>
 </section>
@@ -752,7 +785,7 @@ description: &lt;what it does — input → output&gt;</code></pre>
     <div class="faq-list reveal faq-wrap" id="faq-list">
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">What is x402?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>x402 revives the HTTP 402 "Payment Required" status code. A server answers an unauthenticated request with a machine-readable challenge — what to pay, in which asset, to which address. The client pays in stablecoins, retries with the payment attached, and gets the real response. Coinbase open-sourced the protocol; this store runs x402 v2 <code>exact</code> on Base.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>x402 revives the HTTP 402 "Payment Required" status code. A server answers an unauthenticated request with a machine-readable challenge — what to pay, in which asset, to which address. The client pays in stablecoins, retries with the payment attached, and gets the real response. Coinbase open-sourced the protocol; this store runs x402 v2 <code>exact</code> on four EVM chains — Base, Arbitrum One, Polygon and Avalanche.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">Can I request an endpoint that isn't listed?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
@@ -764,7 +797,7 @@ description: &lt;what it does — input → output&gt;</code></pre>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">What do I pay with, and which wallets work?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>USDC on Base mainnet (eip155:8453). The payment is an EIP-3009 <code>transferWithAuthorization</code> signature — any signer that supports EIP-712 can produce it, the buyer needs no ETH and pays no gas. Official clients: <code>@x402/fetch</code> and <code>@x402/evm</code> (TypeScript), and <code>x402</code> with the requests or httpx extra (Python). Reference clients are in the GitHub mirror.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Native USDC on your choice of four rails: Base (<code>eip155:8453</code>), Arbitrum One (<code>eip155:42161</code>), Polygon (<code>eip155:137</code>) or Avalanche (<code>eip155:43114</code>) — the 402 challenge lists all four at the same price, so pay from whichever chain your wallet already holds USDC on. The payment is an EIP-3009 <code>transferWithAuthorization</code> signature — any signer that supports EIP-712 can produce it, the buyer needs no ETH and pays no gas. Official clients: <code>@x402/fetch</code> and <code>@x402/evm</code> (TypeScript), and <code>x402</code> with the requests or httpx extra (Python). Reference clients are in the GitHub mirror.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">What if a call fails — refunds?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
@@ -780,11 +813,11 @@ description: &lt;what it does — input → output&gt;</code></pre>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">Can I verify your track record?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Yes. Every settlement is a public USDC transfer on Base to the receiving address stated in the challenge — check it on Basescan. One honest note: most settled payments to date are marketplace listing verifications, not organic sales. The composition is disclosed instead of dressed up.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Yes. Every settlement is a public USDC transfer on the chain you paid on, to the receiving address stated in the challenge — check it on that chain's explorer (Basescan, Arbiscan, Polygonscan or Snowtrace). One honest note: most settled payments to date are marketplace listing verifications, not organic sales. The composition is disclosed instead of dressed up.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">Where does my payment go?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Directly on-chain: your signed authorization moves USDC to the payTo address stated in the 402 challenge — no intermediary custody, no deposits. The facilitator verifies and settles the transfer; the receipt is a public Base transaction.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Directly on-chain: your signed authorization moves USDC to the payTo address stated in the 402 challenge — no intermediary custody, no deposits. The facilitator verifies and settles the transfer; the receipt is a public transaction on the chain you paid on.</p></div></div>
       </div>
     </div>
   </div>
@@ -820,6 +853,9 @@ description: &lt;what it does — input → output&gt;</code></pre>
         <a href="https://x402.org" rel="noopener">x402.org</a>
         <a href="https://docs.x402.org" rel="noopener">x402 docs</a>
         <a href="https://www.base.org" rel="noopener">Base</a>
+        <a href="https://arbitrum.io" rel="noopener">Arbitrum One</a>
+        <a href="https://polygon.technology" rel="noopener">Polygon</a>
+        <a href="https://www.avax.network" rel="noopener">Avalanche</a>
         <a href="https://www.circle.com/usdc" rel="noopener">USDC</a>
         <a href="https://facilitator.payai.network" rel="noopener">Facilitator — payai.network</a>
       </div>
@@ -873,7 +909,7 @@ description: &lt;what it does — input → output&gt;</code></pre>
       <div class="code-block"><button class="copy-mini" type="button" data-copy-target="code-res" aria-label="Copy example response"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code id="code-res"></code></pre></div>
       <p class="sku-caption">Documented in this endpoint's own live 402 challenge — served before you pay. Field values above are the endpoint's published example shape.</p>
     </div>
-    <p class="sku-facts"><span>gasless for buyers</span><span>settle-only-on-success</span><span>eip155:8453</span></p>
+    <p class="sku-facts"><span>gasless for buyers</span><span>settle-only-on-success</span><span>4 USDC rails</span></p>
   </div>
 </dialog>
 
@@ -896,7 +932,7 @@ description: &lt;what it does — input → output&gt;</code></pre>
       <h3 id="terms-h">Terms</h3>
       <p>Prices are per call, as stated in each endpoint's live 402 challenge — the challenge is authoritative, not this page.</p>
       <p>Settlement happens only after an endpoint returns a successful response. Failed, timed-out, or invalid calls never settle, and there is nothing to refund.</p>
-      <p>Every settlement is a public USDC transfer on Base to the receiving address stated in the challenge. x402 and Base are experimental infrastructure — verify on-chain and use at your own risk.</p>
+      <p>Every settlement is a public USDC transfer on the chain you paid on, to the receiving address stated in the challenge. x402 and these chains are experimental infrastructure — verify on-chain and use at your own risk.</p>
     </div>
   </div>
 </dialog>
@@ -1050,6 +1086,7 @@ function jsSnippet(s){
     'import { privateKeyToAccount } from "viem/accounts";\n\n'+
     'const account = privateKeyToAccount(process.env.PRIVATE_KEY);\n'+
     'const fetchWithPayment = wrapFetchWithPaymentFromConfig(fetch, {\n'+
+    '  // any advertised rail: eip155:8453 / 42161 / 137 / 43114\n'+
     '  schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(account) }],\n'+
     '});\n\n'+
     '// 402 -> sign EIP-3009 -> retry with X-PAYMENT — handled by the wrapper\n'+
@@ -1096,7 +1133,7 @@ function openSku(id){
   $("#sku-chips").innerHTML = '<span class="chip">'+esc(tierLabel(s.tier))+'</span>'+
     (featured ? '<span class="chip chip-featured">featured</span>' : '');
   $("#sku-name").textContent = s.name;
-  $("#sku-price").innerHTML = fmtPrice(s.price_usdc)+' <span>/ call · USDC on Base</span>';
+  $("#sku-price").innerHTML = fmtPrice(s.price_usdc)+' <span>/ call · USDC · any rail</span>';
   $("#sku-endpoint").textContent = s.endpoint;
   $("#sku-copy-endpoint").setAttribute("data-copy", s.endpoint);
   $("#sku-desc").textContent = s.one_line;
