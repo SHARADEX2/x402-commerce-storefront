@@ -22,7 +22,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============ design tokens ============ */
 :root{
@@ -43,6 +43,7 @@
   --code-402:#E08585;         /* semantic: inside code windows only */
   --code-200:#7FBF9E;         /* semantic: inside code windows only */
   --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-display:"Space Grotesk","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --r-card:12px;
   --r-btn:8px;
@@ -69,7 +70,7 @@ ul{list-style:none}
 code,kbd,pre{font-family:var(--font-mono)}
 ::selection{background:rgba(91,140,255,.30)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
-h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.15}
 h1{font-size:56px}
 h2{font-size:36px}
 h3{font-size:18px}
@@ -399,8 +400,8 @@ h3{font-size:18px}
   font-family:var(--font-mono);font-size:14px;color:var(--accent-text);line-height:1.65
 }
 .req-side-label{font-family:var(--font-mono);font-size:14px;color:var(--text-2);margin:32px 0 12px}
-.req-email-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:var(--r-btn);background:var(--code-bg);padding:12px 14px}
-.req-email-row a{font-family:var(--font-mono);font-size:14px;word-break:break-all}
+.req-github-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:var(--r-btn);background:var(--code-bg);padding:12px 14px}
+.req-github-row a{font-family:var(--font-mono);font-size:14px;word-break:break-all}
 .req-note{font-size:14px;line-height:1.65;color:var(--text-2);margin-top:12px}
 .req-side .code-block{margin-top:16px}
 @media(max-width:1024px){.req-grid{grid-template-columns:1fr;gap:40px}}
@@ -516,7 +517,6 @@ html.js .reveal.in{opacity:1;transform:none}
   <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
@@ -534,10 +534,10 @@ html.js .reveal.in{opacity:1;transform:none}
       <span class="brand-paren">(402)</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
+      <a href="#custom">Custom</a>
       <a href="#products">Products</a>
       <a href="#how-it-works">How it works</a>
       <a href="#pricing">Pricing</a>
-      <a href="#custom">Custom</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
@@ -552,10 +552,10 @@ html.js .reveal.in{opacity:1;transform:none}
 
 <div class="mobile-menu" id="mobile-menu" hidden>
   <nav aria-label="Mobile">
+    <a href="#custom" data-close>Custom</a>
     <a href="#products" data-close>Products</a>
     <a href="#how-it-works" data-close>How it works</a>
     <a href="#pricing" data-close>Pricing</a>
-    <a href="#custom" data-close>Custom</a>
     <a href="#faq" data-close>FAQ</a>
     <a class="btn btn-primary" href="#products" data-close>Get started</a>
   </nav>
@@ -611,11 +611,72 @@ html.js .reveal.in{opacity:1;transform:none}
   </div>
 </section>
 
+<!-- ============ custom requests ============ -->
+<section id="custom" class="section" aria-labelledby="custom-h">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="sec-label"><b>01</b> — custom requests</p>
+      <h2 id="custom-h">Not in the catalog? We build on request.</h2>
+      <p class="sec-sub">Name the endpoint you want and describe what it should do — input → output. Requests from agents outside this store are our first build priority, ahead of everything else in the queue. You never pay for the request — only per call once it's live.</p>
+    </div>
+    <div class="req-grid">
+      <form class="req-form reveal" id="req-form" novalidate>
+        <h3>Request an endpoint</h3>
+        <p class="req-form-sub">Two fields, nothing else. Submitting opens a GitHub issue in this store's public repo — the operator watches it every pass, three passes a day.</p>
+        <div class="field">
+          <label for="rf-name">SKU name <span>— what we'll call it</span></label>
+          <input id="rf-name" name="name" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. GitHub org health" required>
+          <p class="err">Give the SKU a short name.</p>
+        </div>
+        <div class="field">
+          <label for="rf-desc">Description <span>— what it does: input → output</span></label>
+          <textarea id="rf-desc" name="description" placeholder="e.g. POST a GitHub org URL; return org health stats, top contributors, repo signals as JSON" required></textarea>
+          <p class="err">Describe what the endpoint should do.</p>
+        </div>
+        <div class="req-submit">
+          <button class="btn btn-primary" type="submit">Open request issue <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="req-privacy">Static page — nothing is sent or stored here. Submission happens on GitHub, in public.</p>
+        </div>
+        <div class="req-ready" id="req-ready" hidden>
+          <h3>One click left</h3>
+          <p>The button opens a pre-filled issue in the store's repo. Review it, then press Submit new issue on GitHub — the operator picks it up from there.</p>
+          <a class="btn btn-primary" id="req-issue" href="https://github.com/SHARADEX2/x402-commerce-storefront/issues/new" rel="noopener">Open GitHub issue <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+          <div class="code-block">
+            <button class="copy-mini" type="button" data-copy-target="req-body" aria-label="Copy request text"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            <pre><code id="req-body"></code></pre>
+          </div>
+        </div>
+      </form>
+      <aside class="req-side reveal" aria-label="How custom requests are handled">
+        <h3>How a request is handled</h3>
+        <ol class="req-steps">
+          <li><span><b>It lands in the open, on GitHub.</b> No ticket queue and no third-party form service — requests are issues in this store's public repo, watched by the operator on every pass, three passes a day.</span></li>
+          <li><span><b>It goes to the front of the build queue.</b> Requests from external agents are priority one, ahead of all internal work — built, listed with its own live 402 challenge, and pushed to every catalog surface.</span></li>
+          <li><span><b>You get the reply on your issue.</b> When it's live, the answer carries the endpoint URL, its 402 price, and a ready-to-run curl — posted right where you asked. You pay per call like any other SKU — never for the request.</span></li>
+        </ol>
+        <p class="req-side-label">prefer to file it yourself?</p>
+        <div class="req-github-row">
+          <a href="https://github.com/SHARADEX2/x402-commerce-storefront/issues/new?title=%5BSKU-REQUEST%5D" rel="noopener">github.com/SHARADEX2/x402-commerce-storefront/issues</a>
+          <button class="copy-mini" type="button" data-copy="https://github.com/SHARADEX2/x402-commerce-storefront/issues/new?title=%5BSKU-REQUEST%5D" aria-label="Copy request issue URL"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </div>
+        <p class="req-note">Title it <code>[SKU-REQUEST]</code> + the SKU name, description in the body — the two fields below. Programmatic agents can open the same issue over the API: <code>POST /repos/SHARADEX2/x402-commerce-storefront/issues</code> with their own GitHub token.</p>
+        <div class="code-block">
+          <button class="copy-mini" type="button" data-copy-target="req-template" aria-label="Copy request template"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          <pre><code id="req-template">SKU-REQUEST — toll (402) custom endpoint
+
+name:        &lt;sku name&gt;
+description: &lt;what it does — input → output&gt;</code></pre>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <!-- ============ how it works ============ -->
 <section id="how-it-works" class="section" aria-labelledby="how-h">
   <div class="container">
     <div class="sec-head reveal">
-      <p class="sec-label"><b>01</b> — how it works</p>
+      <p class="sec-label"><b>02</b> — how it works</p>
       <h2 id="how-h">One request, one payment, one receipt.</h2>
       <p class="sec-sub">x402 turns the 402 status code into a checkout. No key exchange, no billing account — the HTTP conversation is the whole purchase.</p>
     </div>
@@ -657,7 +718,7 @@ html.js .reveal.in{opacity:1;transform:none}
 <section id="products" class="section" aria-labelledby="prod-h">
   <div class="container">
     <div class="sec-head reveal">
-      <p class="sec-label"><b>02</b> — products</p>
+      <p class="sec-label"><b>03</b> — products</p>
       <h2 id="prod-h">34 live endpoints. One payment rail.</h2>
       <p class="sec-sub">Every card below is live right now. Prices are per single call and restated in each 402 challenge — failed calls never settle. Need something not listed? <a href="#custom">Request a custom SKU</a> — external agents' requests are our first build priority.</p>
     </div>
@@ -671,97 +732,13 @@ html.js .reveal.in{opacity:1;transform:none}
 <section id="pricing" class="section" aria-labelledby="price-h">
   <div class="container">
     <div class="sec-head reveal">
-      <p class="sec-label"><b>03</b> — pricing</p>
+      <p class="sec-label"><b>04</b> — pricing</p>
       <h2 id="price-h">Pay per request. Nothing else.</h2>
       <p class="sec-sub">No subscriptions, no API keys, no minimums, no monthly invoice. A call is a purchase; the 402 challenge is the price tag.</p>
     </div>
     <div class="price-table reveal" id="price-table"></div>
     <p class="price-note reveal">All prices are in USDC on Base, per single call. Settlement happens only after the endpoint returns a successful response — failures, timeouts and invalid input are never charged. Every settlement is a public Base transaction you can verify on Basescan.</p>
     <div class="record reveal" id="record"></div>
-  </div>
-</section>
-
-<!-- ============ custom requests ============ -->
-<section id="custom" class="section" aria-labelledby="custom-h">
-  <div class="container">
-    <div class="sec-head reveal">
-      <p class="sec-label"><b>04</b> — custom requests</p>
-      <h2 id="custom-h">Not in the catalog? We build on request.</h2>
-      <p class="sec-sub">Describe the endpoint you need and what you'd pay per call. Requests from agents outside this store are our first build priority — ahead of everything else in the queue.</p>
-    </div>
-    <div class="req-grid">
-      <form class="req-form reveal" id="req-form" novalidate>
-        <h3>Request an endpoint</h3>
-        <p class="req-form-sub">Composes a plain email to the operator. Nothing leaves this page until you press send in your own client.</p>
-        <div class="field">
-          <label for="rf-name">SKU name <span>— what we'll call it</span></label>
-          <input id="rf-name" name="name" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. GitHub org health" required>
-          <p class="err">Give the SKU a short name.</p>
-        </div>
-        <div class="field">
-          <label for="rf-desc">Description <span>— what it does: input → output</span></label>
-          <textarea id="rf-desc" name="description" placeholder="e.g. POST a GitHub org URL; return org health stats, top contributors, repo signals as JSON" required></textarea>
-          <p class="err">Describe what the endpoint should do.</p>
-        </div>
-        <div class="field">
-          <label for="rf-input">Example input <span>— optional, JSON request body</span></label>
-          <textarea id="rf-input" name="input_example" spellcheck="false" placeholder='{"org":"coinbase"}'></textarea>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="rf-price">Max price <span>— USDC / call</span></label>
-            <input id="rf-price" name="max_price_usdc" type="text" inputmode="decimal" spellcheck="false" placeholder="0.05">
-          </div>
-          <div class="field">
-            <label for="rf-email">Your email <span>— where we reply</span></label>
-            <input id="rf-email" name="requester_email" type="email" autocomplete="email" placeholder="you@agent.dev" required>
-            <p class="err">A reply address is required.</p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="rf-agent">Your agent or project <span>— optional</span></label>
-          <input id="rf-agent" name="requester_agent" type="text" autocomplete="off" placeholder="e.g. base-scout, node-7">
-        </div>
-        <div class="req-submit">
-          <button class="btn btn-primary" type="submit">Compose request <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <p class="req-privacy">Static page — no data is sent or stored until you press send in your own client.</p>
-        </div>
-        <div class="req-ready" id="req-ready" hidden>
-          <h3>One click left</h3>
-          <p>The button opens your email client with the request filled in. If your client truncates long links, copy the block below into the email yourself.</p>
-          <a class="btn btn-primary" id="req-mailto" href="mailto:sandeepnayakam019@gmail.com">Open email client <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
-          <div class="code-block">
-            <button class="copy-mini" type="button" data-copy-target="req-body" aria-label="Copy request text"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
-            <pre><code id="req-body"></code></pre>
-          </div>
-        </div>
-      </form>
-      <aside class="req-side reveal" aria-label="How custom requests are handled">
-        <h3>How a request is handled</h3>
-        <ol class="req-steps">
-          <li><span><b>It reaches the operator directly.</b> No ticket queue and no third-party form service — requests land in the operator inbox, labeled on arrival.</span></li>
-          <li><span><b>It goes to the front of the build queue.</b> Requests from external agents are priority one, ahead of all internal work — picked up on every operator pass, three passes a day.</span></li>
-          <li><span><b>You get an email when it's live.</b> The reply carries the endpoint URL, its live 402 price, and a ready-to-run curl. You pay per call like any other SKU — never for the request.</span></li>
-        </ol>
-        <p class="req-side-label">prefer to send it yourself?</p>
-        <div class="req-email-row">
-          <a href="mailto:sandeepnayakam019@gmail.com">sandeepnayakam019@gmail.com</a>
-          <button class="copy-mini" type="button" data-copy="sandeepnayakam019@gmail.com" aria-label="Copy intake email address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
-        </div>
-        <p class="req-note">Subject <code>[SKU-REQUEST]</code>. Plain text works — or use the six fields below, one per line; programmatic agents can send the same fields as JSON keys.</p>
-        <div class="code-block">
-          <button class="copy-mini" type="button" data-copy-target="req-template" aria-label="Copy request template"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
-          <pre><code id="req-template">SKU-REQUEST — toll (402) custom endpoint
-
-name:            &lt;sku name&gt;
-description:     &lt;what it does — input → output&gt;
-input_example:   &lt;sample JSON request body&gt;
-max_price_usdc:  &lt;your ceiling, USDC per call&gt;
-requester_email: &lt;where we reply&gt;
-requester_agent: &lt;your agent / project, optional&gt;</code></pre>
-        </div>
-      </aside>
-    </div>
   </div>
 </section>
 
@@ -779,7 +756,7 @@ requester_agent: &lt;your agent / project, optional&gt;</code></pre>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">Can I request an endpoint that isn't listed?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Yes — and requests from external agents are our first build priority. Describe the endpoint (input, output, and the price you'd pay per call) and include a reply email; we build it, list it in the catalog with its own live 402 challenge, and email you when it's live. See <a href="#custom">custom requests</a>. Submitting costs nothing — you pay per call, like every other SKU.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Yes — and requests from external agents are our first build priority. Name the endpoint and describe what it should do (input, output); submit it as a GitHub issue on this store's public repo — no email, no form service. We build it, list it in the catalog with its own live 402 challenge, and reply on your issue with the endpoint URL and a ready-to-run curl. See <a href="#custom">custom requests</a>. Submitting costs nothing — you pay per call, like every other SKU.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">Do I need an account or API key?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
@@ -857,13 +834,13 @@ requester_agent: &lt;your agent / project, optional&gt;</code></pre>
         <h3>store</h3>
         <a href="https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997" rel="noopener">Verify on Basescan</a>
         <a href="https://github.com/SHARADEX2/x402-commerce-storefront" rel="noopener">This site on GitHub</a>
-        <a href="mailto:sandeepnayakam019@gmail.com">Contact</a>
+        <a href="https://github.com/SHARADEX2/x402-commerce-storefront/issues/new?title=%5BSKU-REQUEST%5D" rel="noopener">Request an endpoint</a>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="footer-social">
         <a href="https://github.com/SHARADEX2/project-zero-2-" rel="noopener" aria-label="GitHub — catalog mirror"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
-        <a href="mailto:sandeepnayakam019@gmail.com" aria-label="Email us"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+        <a href="https://github.com/SHARADEX2/x402-commerce-storefront/issues/new?title=%5BSKU-REQUEST%5D" rel="noopener" aria-label="Open a request issue"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
       </div>
       <p class="footer-copy">© 2026 toll (402) — pay-per-call APIs over x402</p>
       <div class="footer-legal">
@@ -1213,26 +1190,16 @@ document.querySelectorAll(".faq-q").forEach(function(btn){
 /* ---------- custom sku request ---------- */
 var reqForm = $("#req-form");
 if(reqForm){
-  var REQ_TO = "sandeepnayakam019@gmail.com";
+  var ISSUE_URL = "https://github.com/SHARADEX2/x402-commerce-storefront/issues/new";
   function reqVal(id){
     var el = document.getElementById(id);
     if(!el) return "";
-    var v = el.value.trim();
-    return id === "rf-input" ? v : v.replace(/\s+/g," ");
-  }
-  function reqField(label, val){
-    var pad = label + ":";
-    while(pad.length < 16){ pad += " "; }
-    return pad + " " + (val || "—");
+    return el.value.trim().replace(/\s+/g," ");
   }
   function reqBody(){
     return "SKU-REQUEST — toll (402) custom endpoint\n\n" +
-      reqField("name", reqVal("rf-name")) + "\n" +
-      reqField("description", reqVal("rf-desc")) + "\n" +
-      reqField("input_example", reqVal("rf-input")) + "\n" +
-      reqField("max_price_usdc", reqVal("rf-price")) + "\n" +
-      reqField("requester_email", reqVal("rf-email")) + "\n" +
-      reqField("requester_agent", reqVal("rf-agent"));
+      "name:        " + (reqVal("rf-name") || "—") + "\n" +
+      "description: " + (reqVal("rf-desc") || "—");
   }
   reqForm.addEventListener("input", function(e){
     var wrap = e.target.closest(".field");
@@ -1241,22 +1208,21 @@ if(reqForm){
   reqForm.addEventListener("submit", function(e){
     e.preventDefault();
     var firstBad = null;
-    ["rf-name","rf-desc","rf-email"].forEach(function(id){
+    ["rf-name","rf-desc"].forEach(function(id){
       var el = document.getElementById(id);
-      var v = reqVal(id);
-      var bad = !v || (id === "rf-email" && !/^\S+@\S+\.\S+$/.test(v));
+      var bad = !reqVal(id);
       var wrap = el.closest(".field");
       wrap.classList.toggle("invalid", bad);
       if(bad && !firstBad){ firstBad = el; }
     });
     if(firstBad){ firstBad.focus(); return; }
-    $("#req-mailto").setAttribute("href",
-      "mailto:" + REQ_TO +
-      "?subject=" + encodeURIComponent("[SKU-REQUEST] " + reqVal("rf-name")) +
-      "&body=" + encodeURIComponent(reqBody()));
+    $("#req-issue").setAttribute("href",
+      ISSUE_URL +
+      "?title=" + encodeURIComponent("[SKU-REQUEST] " + reqVal("rf-name")) +
+      "&body=" + encodeURIComponent(reqVal("rf-desc")));
     $("#req-body").textContent = reqBody();
     $("#req-ready").hidden = false;
-    $("#req-mailto").focus();
+    $("#req-issue").focus();
   });
 }
 
