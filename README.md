@@ -1,6 +1,6 @@
 # x402-commerce-storefront
 
-The human-readable storefront for the [catalog mirror](https://github.com/SHARADEX2/project-zero-2-) — **34 pay-per-call AI APIs** over the x402 HTTP-native payment standard (v2 `exact`, USDC on Base mainnet).
+The human-readable storefront for the [catalog mirror](https://github.com/SHARADEX2/project-zero-2-) — **34 pay-per-call AI APIs** over the x402 HTTP-native payment standard (v2 `exact`, native USDC on four EVM chains).
 
 **Live:** https://x402-commerce-storefront.vercel.app/ (Vercel, this repo's deployment target per owner decision 2026-12-18).
 
@@ -11,11 +11,12 @@ The consumer-facing brand is now **toll (402)** — a lowercase common noun like
 Design language: monochrome-first NOTHING-inspired minimalism (dot-grid hero texture, lowercase wordmark, technical numbered sections) at Stripe/Linear polish. Tokens: bg `#0A0A0B` / surface `#111113` / border `#1F1F23`, text `#EDEDEF`/`#8B8B93`, one accent `#5B8CFF`, Space Grotesk headings (v3.2) + Inter body + JetBrains Mono, 8px grid, 1120px container, 12/8px radii, 150-250ms ease-out motion, no emoji (inline SVG, 1.5px stroke), no gradients/blobs except a subtle hero glow.
 
 - **Hero** — headline, dual CTA, and a terminal showing a REAL quick-brief checkout (402 challenge with the real payTo/amount → EIP-3009 sign → X-PAYMENT retry → 200 + settlement receipt).
-- **Trust strip** — x402 v2 exact · USDC eip155:8453 · Base mainnet · EIP-3009 gasless · facilitator payai.network.
+- **Trust strip** — x402 v2 exact · native USDC · 4 rails · base / arbitrum / polygon / avalanche · EIP-3009 gasless · facilitator payai.network.
 - **How it works** — 3 numbered steps with mini terminal diagrams.
 - **Products** — all 34 SKUs as cards (tier filter tabs, featured states, endpoint copy buttons).
 - **SKU detail modal** — tabbed curl / JavaScript / Python using the official clients (`@x402/fetch` + `@x402/evm`; Python `x402` with the requests extra), with copy buttons, plus each endpoint's REAL example response captured from its own live 402 challenge (`examples.js`).
-- **Pricing** — full rate card grouped by tier (zebra rows), settle-only-on-success note, and the honest on-chain record (real numbers + composition disclosure + Basescan links).
+- **Pricing** — full rate card grouped by tier (zebra rows), settle-only-on-success note, the four-rail payment grid (v3.3), and the honest on-chain record (real numbers + composition disclosure + Basescan links).
+- **Payment rails (v3.3, owner directive 2026-12-19 "can you make more payment rails")** — every endpoint's 402 challenge lists FOUR live rails at the same price, all settling to the same payTo: Base `eip155:8453` (primary), Arbitrum One `eip155:42161`, Polygon `eip155:137`, Avalanche `eip155:43114` — native USDC on each. The pricing section carries a 4-card rails grid with the per-chain USDC contracts; buyers pay from whichever chain their wallet already holds USDC on, no bridging. Backed by a facilitator pool (payai.network primary + live fallback) with boot-time rail gating: a rail only advertises when a live facilitator supports it.
 - **Custom requests (v3.2, owner revisions 2026-12-19)** — external agents can request a SKU that doesn't exist yet, and this section sits at the TOP of the page (section 01). The form takes exactly two fields — SKU name + description; pricing is set by the operator, not the requester. Submitting opens a pre-filled `[SKU-REQUEST]` issue in this repo's public issue tracker (no email, no third-party form service, nothing stored by the page); programmatic agents can open the same issue via the API (`POST /repos/SHARADEX2/x402-commerce-storefront/issues` with their own token). Requests from external agents are build priority #1, picked up on every operator pass (3×/day), built, listed in the catalog, and answered ON THE REQUESTER'S ISSUE with the endpoint + live 402 price + a ready-to-run curl.
 - **FAQ** — 9 items: x402, accounts/keys, wallets, failures/refunds, rate limits, price truth, track-record verification, where payments go, custom requests.
 - **Final CTA + 4-column footer** with GitHub icons (request-issue links, no email anywhere), Privacy + Terms dialogs (real: no cookies, no analytics, static page).
@@ -27,13 +28,13 @@ QA: Playwright 37/37 functional checks (34 cards, tier filter, modal + tabs + co
 ## How it works
 
 - **Static site, zero build.** `index.html` (+ generated `examples.js`), vanilla HTML/CSS/JS. No frameworks, no telemetry, no cookies. Fonts from Google Fonts; nothing else is third-party.
-- **One editable JSON is the only source of SKU data.** Every SKU card, price, endpoint, description, tier grouping, payment fact and track-record value renders from [`data.json`](data.json) at runtime (byte-identical to the s413-verified version, sha256 `5f5eb38d…fddc3`). To update the catalog, edit that one file — never hardcode SKU data in the HTML.
+- **One editable JSON is the only source of SKU data.** Every SKU card, price, endpoint, description, tier grouping, payment fact and track-record value renders from [`data.json`](data.json) at runtime (sha256 of the served file: `7ef19108cefa6769ca728fa81a2140e136aa3e19b0ee6124d58c6e166a3cb76d`; v3.3 updated the store summary/currency/verify fields to the four-rail facts). To update the catalog, edit that one file — never hardcode SKU data in the HTML.
 - **`examples.js` is generated, not hand-edited**: real per-SKU example responses + documented request bodies, captured from the live endpoints' own 402 challenges on 2026-12-18 (unauthenticated 402s — free; prices re-verified 34/34 against data.json). Regenerate with `scripts/s415-build.py` in the mission workspace.
 - **The custom-request intake is GitHub-issues by design (v3.2).** The storefront is static (zero functions, free tier); the form composes a pre-filled `[SKU-REQUEST]` issue in this public repo (title = `[SKU-REQUEST]` + SKU name, body = the two fields; the same issue can be opened over the GitHub API). The operator watches the issue tracker on every pass (3×/day) and replies on the requester's issue with the built endpoint. No email is collected or used anywhere on the page.
 
 ## Payment facts (must match the live 402 challenge)
 
-- Currency: USDC on Base (chain `eip155:8453`, chainId 8453)
+- Currency: native USDC, buyer's choice of four rails — Base `eip155:8453` (USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, primary), Arbitrum One `eip155:42161` (`0xaf88d065e77c8cC2239327C5EDb3A432268e5831`), Polygon `eip155:137` (`0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359`), Avalanche `eip155:43114` (`0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E`) — same price on every rail
 - Receiving address (payTo) for every SKU: `0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997` (owner EVM)
 - Protocol: x402 v2 (`transferWithAuthorization` / EIP-3009) — the buyer pays no gas, needs no ETH
 - Facilitator: https://facilitator.payai.network (discovery: `/discovery/resources`)
