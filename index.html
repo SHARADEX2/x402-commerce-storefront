@@ -339,6 +339,11 @@ h3{font-size:18px}
 .rail-asset{font-family:var(--font-mono);font-size:12px;color:var(--text-2);margin-top:2px}
 .rail-flag{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);border:1px solid var(--border);border-radius:99px;padding:2px 8px;margin-top:10px}
 .rails-note{font-size:14px;line-height:1.7;color:var(--text-2);margin-top:12px;max-width:52rem}
+.nat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:24px}
+.nat-head{font-size:14px;line-height:1.7;color:var(--text-2);margin-top:40px;max-width:52rem}
+.rail-addr{font-family:var(--font-mono);font-size:11px;color:var(--text-2);margin-top:4px;word-break:break-all}
+@media(max-width:900px){.nat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.nat-grid{grid-template-columns:1fr}}
 
 /* ============ on-chain record ============ */
 .record{
@@ -771,6 +776,40 @@ description: &lt;what it does — input → output&gt;</code></pre>
       </div>
     </div>
     <p class="rails-note reveal">The 402 challenge on every endpoint lists all four rails — pay from whichever chain your wallet already holds USDC on. Same price, same payTo, no bridging.</p>
+    <p class="nat-head reveal"><b>Prefer native assets?</b> Orders and call bundles can also be paid in native ETH, SOL, BTC, TRX/USDT-TRC20 or XLM at the USDC list price via assisted rails:</p>
+    <div class="nat-grid reveal" aria-label="Native-asset assisted rails">
+      <div class="rail-card">
+        <p class="rail-net">Ethereum</p>
+        <p class="rail-caip">native ETH</p>
+        <p class="rail-addr">0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997</p>
+        <p class="rail-flag">assisted</p>
+      </div>
+      <div class="rail-card">
+        <p class="rail-net">Solana</p>
+        <p class="rail-caip">native SOL</p>
+        <p class="rail-addr">2emXSLoziaB5wdC8y48ovbu41agh9PzR5ro8o7kRDUvM</p>
+        <p class="rail-flag">assisted</p>
+      </div>
+      <div class="rail-card">
+        <p class="rail-net">Bitcoin</p>
+        <p class="rail-caip">native BTC</p>
+        <p class="rail-addr">bc1qh3areygq598ntxht0yp5yv87ej7g6aqvw8fl4z</p>
+        <p class="rail-flag">assisted</p>
+      </div>
+      <div class="rail-card">
+        <p class="rail-net">Tron</p>
+        <p class="rail-caip">TRX / USDT-TRC20</p>
+        <p class="rail-addr">TJxkyJW57Tb8qmvvv5rCh3L2FYssRvWFEv</p>
+        <p class="rail-flag">assisted</p>
+      </div>
+      <div class="rail-card">
+        <p class="rail-net">Stellar</p>
+        <p class="rail-caip">native XLM</p>
+        <p class="rail-addr">GC3ZWP3CI4LPF2U4W7DWIUL6CG4OMMNN5QYJR3IJKP62KBRTRRTCFDIO</p>
+        <p class="rail-flag">assisted</p>
+      </div>
+    </div>
+    <p class="rails-note reveal">How assisted rails work: send the USDC-list-price equivalent in the native asset to the address above, then open a <a href="https://github.com/SHARADEX2/x402-commerce-storefront/issues/new?title=%5BPAYMENT%5D" rel="noopener"><code>[PAYMENT]</code> issue</a> with your transaction id and what you ordered. We verify the transfer on-chain and deliver your order on the issue thread. Per-call automation (the instant 402 → 200 loop) stays on the four USDC rails above.</p>
     <div class="record reveal" id="record"></div>
   </div>
 </section>
@@ -797,7 +836,7 @@ description: &lt;what it does — input → output&gt;</code></pre>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">What do I pay with, and which wallets work?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Native USDC on your choice of four rails: Base (<code>eip155:8453</code>), Arbitrum One (<code>eip155:42161</code>), Polygon (<code>eip155:137</code>) or Avalanche (<code>eip155:43114</code>) — the 402 challenge lists all four at the same price, so pay from whichever chain your wallet already holds USDC on. The payment is an EIP-3009 <code>transferWithAuthorization</code> signature — any signer that supports EIP-712 can produce it, the buyer needs no ETH and pays no gas. Official clients: <code>@x402/fetch</code> and <code>@x402/evm</code> (TypeScript), and <code>x402</code> with the requests or httpx extra (Python). Reference clients are in the GitHub mirror.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Native USDC on your choice of four rails: Base (<code>eip155:8453</code>), Arbitrum One (<code>eip155:42161</code>), Polygon (<code>eip155:137</code>) or Avalanche (<code>eip155:43114</code>) — the 402 challenge lists all four at the same price, so pay from whichever chain your wallet already holds USDC on. The payment is an EIP-3009 <code>transferWithAuthorization</code> signature — any signer that supports EIP-712 can produce it, the buyer needs no ETH and pays no gas. Official clients: <code>@x402/fetch</code> and <code>@x402/evm</code> (TypeScript), and <code>x402</code> with the requests or httpx extra (Python). Reference clients are in the GitHub mirror. For orders and call bundles, native ETH / SOL / BTC / TRX / XLM assisted rails are also available — see the pricing section.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">What if a call fails — refunds?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
