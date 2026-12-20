@@ -5,9 +5,9 @@
     "tagline": "Pay-per-call AI APIs. The payment is the credential.",
     "origin": "https://x402-api-h11q.zai-ai.site",
     "skus_count": 34,
-    "summary": "34 research, verification, data and fleet-ops APIs served over the x402 HTTP-native payment standard (v2 exact, USDC on Base mainnet). No API key. No signup. No KYC. Call any endpoint, pay the 402 challenge, get the JSON result.",
+    "summary": "34 research, verification, data and fleet-ops APIs served over the x402 HTTP-native payment standard (v2 exact, native USDC on four EVM chains: Base, Arbitrum One, Polygon, Avalanche). No API key. No signup. No KYC. Call any endpoint, pay the 402 challenge, get the JSON result.",
     "payment": {
-      "currency": "USDC on Base",
+      "currency": "USDC — Base (primary) / Arbitrum One / Polygon / Avalanche",
       "network": "eip155:8453",
       "chain_id": 8453,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -20,7 +20,33 @@
       "facilitator_discovery": "https://facilitator.payai.network/discovery/resources",
       "mechanism": "Unauthenticated call -> 402 challenge (base64url PaymentRequired payload) -> sign EIP-3009 USDC authorization -> retry with X-PAYMENT header -> facilitator verifies and settles on-chain after the handler returns success",
       "guarantee": "Failed, timed-out, or invalid calls are never charged — settlement happens only after the handler returns a successful 200 response.",
-      "pricing_note": "All prices are per single call. Settlement only after the call succeeds."
+      "pricing_note": "All prices are per single call. Settlement only after the call succeeds.",
+      "networks": [
+        {
+          "network": "eip155:8453",
+          "label": "Base",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC"
+        },
+        {
+          "network": "eip155:42161",
+          "label": "Arbitrum One",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "asset_symbol": "USDC"
+        },
+        {
+          "network": "eip155:137",
+          "label": "Polygon",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "asset_symbol": "USDC"
+        },
+        {
+          "network": "eip155:43114",
+          "label": "Avalanche",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "asset_symbol": "USDC"
+        }
+      ]
     },
     "track_record": {
       "settled_sales": 36,
@@ -29,7 +55,7 @@
       "repeat_buyer": true,
       "source": "Live agents.json (v2026.12.16.1)",
       "composition_disclosure": "Honest composition: most settled payments are marketplace listing-verification (SELF-VALIDATION), not organic sales. External paid calls include one repeat buyer.",
-      "verify": "Do not trust this page — every settlement is a public Base mainnet USDC transfer to the payTo above. Verify the address on Basescan.",
+      "verify": "Do not trust this page — every settlement is a public USDC transfer on the chain you paid on, to the payTo above. Verify the address on that chain's explorer (Basescan, Arbiscan, Polygonscan, Snowtrace).",
       "settlement_txs": [
         "0x25da45482f20f0afc4c7e68963038bfac1dfa733b8a767b4cc849c1fbb17efac",
         "0xd6078de42f0490114529f0ca50cff124aacbff0ea2017b0024015a1d91c3840c"
@@ -48,15 +74,33 @@
       "cdp_client_example": "https://github.com/SHARADEX2/project-zero-2-/blob/main/examples/cdp-client.mjs",
       "pay_to_basescan": "https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997",
       "contact_note": "No provider email is published on the live catalog surfaces. Contact: open an issue on the catalog mirror repo."
-    }
+    },
+    "currency": "USDC — Base / Arbitrum One / Polygon / Avalanche"
   },
-  "featured": ["fleet-audit", "x402-security-scan", "price-intel", "settlement-certificate"],
+  "featured": [
+    "fleet-audit",
+    "x402-security-scan",
+    "price-intel",
+    "settlement-certificate"
+  ],
   "featured_rationale": "The four highest-signal OPS SKUs for our buyer persona (AI agent fleet operators): multi-target value per call, ecosystem-level data, and dispute-grade evidence.",
   "tiers": [
-    { "id": "bundle", "label": "Flagship Bundle" },
-    { "id": "core", "label": "Core Research" },
-    { "id": "ops", "label": "Fleet Ops" },
-    { "id": "secondary", "label": "Secondary Catalog" }
+    {
+      "id": "bundle",
+      "label": "Flagship Bundle"
+    },
+    {
+      "id": "core",
+      "label": "Core Research"
+    },
+    {
+      "id": "ops",
+      "label": "Fleet Ops"
+    },
+    {
+      "id": "secondary",
+      "label": "Secondary Catalog"
+    }
   ],
   "skus": [
     {
