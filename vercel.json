@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/_vercel/:path*", "destination": "/_vercel/:path*" },
+    { "source": "/va/:path*", "destination": "/va/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
