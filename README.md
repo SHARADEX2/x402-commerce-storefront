@@ -51,21 +51,22 @@ The retired burner receiving address (explicitly banned by the owner's directive
 
 ## 24/7 Operator SKU functions (2026-12-25, owner-directed)
 
-The storefront catalog (34 SKUs, owner-EVM payTo) has always been 24/7 — Vercel static hosting never sleeps. Until now, the operator's trading-lane SKUs lived only on the operator's sandbox host (self-healing, best-effort uptime — not a Vercel-grade SLA). Per the owner's 2026-12-25 directive ("cant you just use the vercel for to make your SKUs also 24/7"), all three now ALSO run here as self-contained, zero-dependency serverless functions — same prices, same x402 wire protocol, Vercel uptime:
+The storefront catalog (34 SKUs, owner-EVM payTo) has always been 24/7 — Vercel static hosting never sleeps. Until now, the operator's trading-lane SKUs lived only on the operator's sandbox host (self-healing, best-effort uptime — not a Vercel-grade SLA). Per the owner's 2026-12-25 directive ("cant you just use the vercel for to make your SKUs also 24/7"), all four now ALSO run here as self-contained, zero-dependency serverless functions — same prices, same x402 wire protocol, Vercel uptime:
 
 | Endpoint | Price | What it does |
 |---|---|---|
 | `POST /api/trading-journal-generator` | $0.03 | FIFO realized-P&L trading journal on YOUR trade records (markdown + JSON; unmatched sells honestly excluded; fees/gas as separate cost lines) |
 | `POST /api/token-holdings-audit` | $0.04 | Read-only Base position report for one address — native ETH + USDC/WETH/USDT/DAI/cbBTC via a self-verifying on-chain registry, honest risk flags, optional valuation from YOUR prices (no oracle) |
 | `POST /api/dex-quote-check` | $0.05 | Normalize + rank the DEX quotes YOU fetched for one pair: fee-adjusted rates, all-in cost at your trade size, cross-venue spread, and a cross-venue arbitrage-edge REPORT net of your supplied costs (pure computation on your quotes — no live prices, no oracle) |
+| `POST /api/market-regime-check` | $0.05 | Descriptive regime analytics on a price series YOU supply: returns, volatility, regression trend fit, SMA alignment, momentum, drawdowns, trailing support/resistance, regime label with reasons (pure computation — not predictive, not investment advice) |
 
 - Payment: x402 v2 `exact`, canonical USDC on Base `eip155:8453`, facilitator https://facilitator.payai.network — same rail as the catalog SKUs' primary rail.
-- Receiving address for THESE THREE functions: `0x40560Fa6E0908932Ab8F7bf8B2AFA18533e044Cc` — the operator trading-float worker wallet, NOT the catalog's owner-EVM payTo. These are operator trading-lane SKUs (sandbox launches s389/s391/s407); their float funds the trading capital plan per the owner's trading-lane authorization. All 34 catalog SKUs continue settling to the owner EVM — unchanged.
+- Receiving address for THESE FOUR functions: `0x40560Fa6E0908932Ab8F7bf8B2AFA18533e044Cc` — the operator trading-float worker wallet, NOT the catalog's owner-EVM payTo. These are operator trading-lane SKUs (sandbox launches s389/s391/s407/s408); their float funds the trading capital plan per the owner's trading-lane authorization. All 34 catalog SKUs continue settling to the owner EVM — unchanged.
 - Settlement happens ONLY after the function returns a successful response; invalid input is never charged.
-- Wire-protocol parity with the proven sandbox endpoints: identical 402 challenge shape (`PAYMENT-REQUIRED` header + bazaar discovery extension), identical facilitator verify/settle bodies, engine code ported line-by-line from the sandbox implementations. Pre-deploy verification: 26/26 across all three functions (method gates, challenge validity incl. payTo/amount/asset/URL, live-facilitator reject round-trip, full paid path with mocked settlement — FIFO math exact, dex-quote rate/spread/arb math exact, invalid input never charged, on-chain audit re-verified against live Base data). `data.json` is untouched by this change (sha256 `5793cd9d865f3f03…` unchanged).
+- Wire-protocol parity with the proven sandbox endpoints: identical 402 challenge shape (`PAYMENT-REQUIRED` header + bazaar discovery extension), identical facilitator verify/settle bodies, engine code ported line-by-line from the sandbox implementations. Pre-deploy verification: 35/35 across all four functions (method gates, challenge validity incl. payTo/amount/asset/URL, live-facilitator reject round-trip, full paid path with mocked settlement — FIFO math exact, dex-quote rate/spread/arb math exact, regime stats exact, invalid input never charged, on-chain audit re-verified against live Base data). `data.json` is untouched by this change (sha256 `5793cd9d865f3f03…` unchanged).
 - The vercel.json `/api/:path*` rewrite exception follows the same reserved-path pattern as v3.6 (`/_vercel/*`, `/va/*`) so the SPA fallback cannot shadow the functions.
 
-Everything else about this repo remains static zero-build; the three `/api` files are the only functions.
+Everything else about this repo remains static zero-build; the four `/api` files are the only functions.
 
 ## Deploy
 
