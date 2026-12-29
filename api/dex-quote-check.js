@@ -24,10 +24,12 @@
  * PROVENANCE: vercel-24/7 port of the sandbox SKU built s407 (NA-191
  * earn-capital SKU 3, mission/trading/04-capital-plan.md candidate #2, owner
  * SCALE-UP standing order s406); engine identical to src/lib/dex-quotes.ts
- * in the operator workspace; price + payTo identical. Every sale settles to
- * the trading-float worker wallet payTo below — NOT the storefront
- * catalog's owner-EVM payTo. Settlement happens ONLY after this handler
- * returns success, so invalid input is never charged.
+ * in the operator workspace; price identical. Every sale settles to the
+ * owner-EVM payTo below — the SAME payTo as the storefront catalog
+ * (corrected 2026-12-29 from an earlier erroneous worker-wallet address,
+ * a retired watch-only burner that holds no key and no funds).
+ * Settlement happens ONLY after this handler returns success, so invalid
+ * input is never charged.
  *
  * Wire protocol parity: challenge body / PAYMENT-REQUIRED header / facilitator
  * verify+settle bodies replicate the @x402 SDK exactly (captured live from
@@ -37,7 +39,7 @@
 
 /* ---------------- x402 seller configuration ---------------- */
 
-const PAY_TO = "0x40560Fa6E0908932Ab8F7bf8B2AFA18533e044Cc";
+const PAY_TO = "0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997";
 const FACILITATOR = "https://facilitator.payai.network";
 const PRICE_UNITS = "50000"; // $0.05 in USDC atomic units (6 decimals)
 const RESOURCE_URL =
@@ -59,10 +61,11 @@ const PAYMENT_REQUIREMENTS = {
 
 /** Verified track record — facts only, all on-chain-verifiable. */
 const TRACK_RECORD = {
-  settled_sales: 29,
-  total_usdc_settled: "0.862",
+  settled_sales: 59,
+  total_usdc_settled: "2.22964",
   repeat_buyer: true,
-  first_settled_sale: "2026-10-16",
+  note: "Ledger-aligned (mission/earnings.json, txid-verified; includes marketplace re-verification challenges; true external revenue: 0.242 USDC from 2 buyers).",
+  first_settled_sale: "2026-12-08",
   settlement_txs: [
     "0x25da45482f20f0afc4c7e68963038bfac1dfa733b8a767b4cc849c1fbb17efac",
     "0xd6078de42f0490114529f0ca50cff124aacbff0ea2017b0024015a1d91c3840c",
