@@ -1,0 +1,5 @@
+# Netlify config — static storefront (no build step needed)
+# Import: netlify.com → Add new site → Import from Git → SHARADEX2/x402-commerce-storefront
+# Site settings: publish directory = repo root (default with this file)
+[build]
+  publish = "."
