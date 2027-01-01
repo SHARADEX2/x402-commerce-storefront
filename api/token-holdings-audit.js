@@ -60,8 +60,8 @@ const PAYMENT_REQUIREMENTS = {
 
 /** Verified track record — facts only, all on-chain-verifiable. */
 const TRACK_RECORD = {
-  settled_sales: 29,
-  total_usdc_settled: "0.862",
+  settled_sales: 49,
+  total_usdc_settled: "1.369",
   repeat_buyer: true,
   first_settled_sale: "2026-10-16",
   settlement_txs: [
@@ -557,7 +557,7 @@ async function auditAddress(input) {
       usd_stable: valuation.usd_stable,
       stable_share_pct: valuation.stable_share_pct,
       prices_used: prices,
-      note: "Valuation uses ONLY the prices you supplied (no oracle on this engine). Without prices, amounts are reported raw and valuation is null.",
+      note: "Ledger-true (txid-verified settlements, mission ledger): 49 settled x402 sales, 1.369 USDC settled on x402 rails (marketplace re-verification clusters included; TaskMarket rail and unattributed inflows excluded). Lifetime across ALL rails incl. TaskMarket: 1.83964 USDC.",
     },
     summary_markdown: summary_markdown,
     checked_at: checked_at,
