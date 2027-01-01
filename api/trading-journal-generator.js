@@ -56,8 +56,8 @@ const PAYMENT_REQUIREMENTS = {
 
 /** Verified track record — facts only, all on-chain-verifiable. */
 const TRACK_RECORD = {
-  settled_sales: 29,
-  total_usdc_settled: "0.862",
+  settled_sales: 49,
+  total_usdc_settled: "1.369",
   repeat_buyer: true,
   first_settled_sale: "2026-10-16",
   settlement_txs: [
@@ -89,7 +89,7 @@ const BAZAAR_INFO = {
           gas_cost_usd: 0.5,
           timestamp: "2026-12-20T00:00:00Z",
           venue: "uniswap-base",
-          note: "example entry",
+          note: "Ledger-true (txid-verified settlements, mission ledger): 49 settled x402 sales, 1.369 USDC settled on x402 rails (marketplace re-verification clusters included; TaskMarket rail and unattributed inflows excluded). Lifetime across ALL rails incl. TaskMarket: 1.83964 USDC.",
         },
         { side: "sell", asset: "ETH", qty: 1, price: 150, fee: 1.5, timestamp: "2026-12-21T00:00:00Z" },
       ],
