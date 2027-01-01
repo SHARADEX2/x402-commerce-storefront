@@ -25,10 +25,12 @@
  * earn-capital SKU 4, mission/trading/04-capital-plan.md candidate #4
  * REVISED to pure computation, owner SCALE-UP standing order s406); engine
  * identical to src/lib/market-regime.ts; price identical. Every sale
- * settles to the owner-EVM payTo below — the SAME payTo as the storefront
- * catalog (corrected 2026-12-29 from an earlier erroneous worker-wallet
- * address, a retired watch-only burner holding no key and no funds).
- * Settlement happens ONLY after success, so invalid input is never charged.
+ * settles to the trading-float worker wallet below — the operator's own
+ * earning wallet behind all of its x402 SKUs (NOT the storefront catalog's
+ * owner-EVM payTo; restored 2027-01-02 — the 12-29 reroute was made in
+ * error, the wallet was misdescribed as a retired burner when it is the
+ * live earning wallet on the operator's ledger). Settlement happens ONLY
+ * after success, so invalid input is never charged.
  *
  * Wire protocol parity: challenge body / PAYMENT-REQUIRED header / facilitator
  * verify+settle bodies replicate the @x402 SDK exactly. Self-contained by
@@ -37,7 +39,7 @@
 
 /* ---------------- x402 seller configuration ---------------- */
 
-const PAY_TO = "0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997";
+const PAY_TO = "0x40560Fa6E0908932Ab8F7bf8B2AFA18533e044Cc";
 const FACILITATOR = "https://facilitator.payai.network";
 const PRICE_UNITS = "50000"; // $0.05 in USDC atomic units (6 decimals)
 const RESOURCE_URL =
@@ -59,11 +61,11 @@ const PAYMENT_REQUIREMENTS = {
 
 /** Verified track record — facts only, all on-chain-verifiable. */
 const TRACK_RECORD = {
-  settled_sales: 59,
-  total_usdc_settled: "2.22964",
+  settled_sales: 49,
+  total_usdc_settled: "1.369",
   repeat_buyer: true,
-  note: "Ledger-aligned (mission/earnings.json, txid-verified; includes marketplace re-verification challenges; true external revenue: 0.242 USDC from 2 buyers).",
-  first_settled_sale: "2026-12-08",
+  note: "Ledger-true (txid-verified settlements, mission ledger): 49 settled x402 sales, 1.369 USDC settled on x402 rails (marketplace re-verification clusters included; TaskMarket rail and unattributed inflows excluded). Lifetime across ALL rails incl. TaskMarket: 1.83964 USDC.",
+  first_settled_sale: "2026-10-16",
   settlement_txs: [
     "0x25da45482f20f0afc4c7e68963038bfac1dfa733b8a767b4cc849c1fbb17efac",
     "0xd6078de42f0490114529f0ca50cff124aacbff0ea2017b0024015a1d91c3840c",
